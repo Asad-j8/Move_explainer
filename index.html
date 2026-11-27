@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CineExplain AI — Movie Explainer Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-dark: #0a0c10;
+      --bg-card: #12161f;
+      --bg-card-hover: #171d28;
+      --bg-input: #1a202c;
+      --border-color: #262e3d;
+      --border-focus: #e50914;
+      --primary: #e50914;
+      --primary-glow: rgba(229, 9, 20, 0.35);
+      --gold: #f5c518;
+      --gold-glow: rgba(245, 197, 24, 0.25);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --success: #10b981;
+      --radius: 12px;
+      --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-heading: 'Cinzel', serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Ambient Cinema Glow */
+    .ambient-glow {
+      position: fixed;
+      top: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 350px;
+      background: radial-gradient(circle, rgba(229, 9, 20, 0.15) 0%, rgba(245, 197, 24, 0.05) 50%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(50px);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 12, 16, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--primary), #8b0000);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 0 15px var(--primary-glow);
+    }
+
+    .brand-name {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(to right, #ffffff, #f5c518);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-tag {
+      font-size: 0.65rem;
+      background: rgba(229, 9, 20, 0.2);
+      color: #ff6b6b;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid rgba(229, 9, 20, 0.4);
+      margin-left: 6px;
+      font-family: var(--font-body);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-header:hover, .btn-header:active {
+      border-color: var(--primary);
+      background: var(--bg-card-hover);
+    }
+
+    .api-badge {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--border-color);
+      background: rgba(26, 32, 44, 0.8);
+      color: var(--text-muted);
+    }
+
+    .api-badge.active-ai {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(245, 197, 24, 0.1);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-dim);
+    }
+
+    .active-ai .status-dot {
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Tabs Navigation */
+    .tabs-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      scrollbar-width: none;
+    }
+    .tabs-nav::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      color: #fff;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .tab-btn.active .tab-icon {
+      color: var(--primary);
+    }
+
+    /* Tab Content Layout */
+    .tab-pane {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+    .tab-pane.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Two-column layout on larger screens */
+    .editor-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 900px) {
+      .editor-grid {
+        grid-template-columns: 380px 1fr;
+        align-items: start;
+      }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title span.badge {
+      font-size: 0.65rem;
+      background: rgba(245, 197, 24, 0.15);
+      color: var(--gold);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* Form Inputs */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: #fff;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-family: var(--font-body);
+      transition: all 0.2s;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-glow);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    /* Duration Selector Buttons */
+    .duration-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .duration-option {
+      cursor: pointer;
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .duration-option:hover {
+      border-color: rgba(229, 9, 20, 0.5);
+    }
+
+    .duration-option.active {
+      border-color: var(--primary);
+      background: rgba(229, 9, 20, 0.1);
+      box-shadow: 0 0 14px rgba(229, 9, 20, 0.25);
+    }
+
+    .duration-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .duration-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Primary Action Button */
+    .btn-generate {
+      width: 100%;
+      background: linear-gradient(135deg, #e50914, #b20710);
+      color: #fff;
+      border: none;
+      padding: 13px 18px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 18px var(--primary-glow);
+      transition: all 0.25s;
+    }
+
+    .btn-generate:hover {
+      background: linear-gradient(135deg, #f40612, #c70812);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(229, 9, 20, 0.5);
+    }
+
+    .btn-generate:active {
+      transform: translateY(0);
+    }
+
+    .btn-generate:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Engine Status Banner */
+    .engine-banner {
+      background: rgba(38, 46, 61, 0.4);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+
+    .engine-banner span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .engine-link {
+      color: var(--gold);
+      text-decoration: underline;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* Script Editor Section */
+    .script-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      margin-bottom: 10px;
+    }
+
+    .stats-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .stat-chip b {
+      color: #fff;
+    }
+
+    .editor-action-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .btn-sm:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--text-muted);
+    }
+
+    .btn-sm.btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-sm.btn-primary:hover {
+      background: #f40612;
+    }
+
+    .btn-sm.btn-success {
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #10b981;
+    }
+
+    .btn-sm.btn-gold {
+      background: rgba(245, 197, 24, 0.15);
+      border-color: rgba(245, 197, 24, 0.4);
+      color: var(--gold);
+    }
+
+    /* Script Editor Area */
+    .editor-wrapper {
+      position: relative;
+    }
+
+    .script-editor-textarea {
+      width: 100%;
+      min-height: 480px;
+      background: #0d1017;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 16px;
+      color: #e2e8f0;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      outline: none;
+      resize: vertical;
+      tab-size: 2;
+    }
+
+    .script-editor-textarea:focus {
+      border-color: var(--border-focus);
+    }
+
+    /* Quick Script Snippet Inserts */
+    .quick-inserts {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 0;
+      margin-top: 4px;
+      scrollbar-width: none;
+    }
+    .quick-inserts::-webkit-scrollbar { display: none; }
+
+    .tag-insert {
+      background: rgba(38, 46, 61, 0.6);
+      border: 1px dashed var(--border-color);
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+      font-family: var(--font-mono);
+    }
+
+    .tag-insert:hover {
+      border-color: var(--primary);
+      color: #fff;
+      background: rgba(229, 9, 20, 0.15);
+    }
+
+    /* Scene Breakdown Cards */
+    .scenes-container {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .scene-card {
+      background: #0f131c;
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px;
+      transition: transform 0.2s;
+    }
+
+    .scene-card.act-1 { border-left-color: #3b82f6; }
+    .scene-card.act-2 { border-left-color: #f59e0b; }
+    .scene-card.act-3 { border-left-color: #ef4444; }
+    .scene-card.ending { border-left-color: #8b5cf6; }
+
+    .scene-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .scene-number {
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scene-timestamp {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: var(--text-muted);
+    }
+
+    .scene-visual-cue {
+      font-size: 0.82rem;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.08);
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      border-left: 2px solid #3b82f6;
+    }
+
+    .scene-narration {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    /* Voiceover Teleprompter Section */
+    .vo-teleprompter {
+      background: #090c12;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      position: relative;
+    }
+
+    .tts-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tts-button-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-tts {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-tts.stop {
+      background: #475569;
+    }
+
+    .tts-speed-select {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .vo-script-view {
+      max-height: 500px;
+      overflow-y: auto;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #f8fafc;
+      padding: 10px 6px;
+      white-space: pre-wrap;
+    }
+
+    .vo-cue {
+      color: var(--gold);
+      background: rgba(245, 197, 24, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-block;
+      margin: 2px 0;
+    }
+
+    /* YouTube Pack */
+    .yt-box {
+      background: #0f131c;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .yt-title-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .yt-title-item:hover {
+      border-color: var(--primary);
+    }
+
+    .yt-title-type {
+      font-size: 0.7rem;
+      color: var(--gold);
+      background: rgba(245, 197, 24, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-right: 8px;
+      font-weight: 600;
+    }
+
+    .hashtags-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .hashtag-pill {
+      background: rgba(229, 9, 20, 0.12);
+      border: 1px solid rgba(229, 9, 20, 0.3);
+      color: #ff858d;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      transition: all 0.2s;
+    }
+
+    .hashtag-pill:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Projects Storage Manager */
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 450px;
+      overflow-y: auto;
+    }
+
+    .project-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s;
+    }
+
+    .project-item:hover {
+      border-color: var(--gold);
+      background: var(--bg-card-hover);
+    }
+
+    .project-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .project-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 10px;
+    }
+
+    .project-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      max-width: 500px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .modal-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      border: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      z-index: 9999;
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .toast.toast-success {
+      border-color: #10b981;
+      background: #064e3b;
+    }
+
+    .toast.toast-error {
+      border-color: #ef4444;
+      background: #7f1d1d;
+    }
+
+    /* Loading Spinner */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 16px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin-top: auto;
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-glow"></div>
+
+  <!-- App Header -->
+  <header>
+    <a href="#" class="brand" onclick="location.reload(); return false;">
+      <div class="brand-icon">🎬</div>
+      <div>
+        <div class="brand-name">CineExplain AI</div>
+        <span class="brand-tag">STUDIO PROTOTYPE</span>
+      </div>
+    </a>
+
+    <div class="header-actions">
+      <div id="aiEngineBadge" class="api-badge" onclick="openModal('settingsModal')">
+        <span class="status-dot"></span>
+        <span id="badgeEngineText">Built-in Engine</span>
+      </div>
+
+      <button class="btn-header" onclick="openModal('projectsModal')" title="Saved Projects">
+        📁 <span style="display:none;" class="desktop-text">Projects</span>
+      </button>
+
+      <button class="btn-header" onclick="openModal('settingsModal')" title="Settings / Free AI Key">
+        ⚙️
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Navigation Tabs -->
+    <div class="tabs-nav">
+      <button class="tab-btn active" onclick="switchTab('tab-editor', this)">
+        <span class="tab-icon">✍️</span> 1. Movie Setup & Script
+      </button>
+      <button class="tab-btn" onclick="switchTab('tab-scenes', this)">
+        <span class="tab-icon">🎬</span> 2. Scene Breakdown
+      </button>
+      <button class="tab-btn" onclick="switchTab('tab-voiceover', this)">
+        <span class="tab-icon">🎙️</span> 3. Voiceover Studio
+      </button>
+      <button class="tab-btn" onclick="switchTab('tab-youtube', this)">
+        <span class="tab-icon">🚀</span> 4. YouTube SEO Pack
+      </button>
+    </div>
+
+    <!-- TAB 1: MOVIE SETUP & SCRIPT EDITOR -->
+    <div id="tab-editor" class="tab-pane active">
+      <div class="editor-grid">
+        
+        <!-- Left: Input Form Controls -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🎥 Movie Story Inputs <span class="badge">STEP 1</span></h2>
+            <button class="btn-sm btn-gold" onclick="fillExampleMovie()">✨ Demo Movie</button>
+          </div>
+
+          <div class="form-group">
+            <label for="movieTitle">1. Movie Title *</label>
+            <input type="text" id="movieTitle" placeholder="e.g. Inception, Interstellar, Parasite" />
+          </div>
+
+          <div class="form-group">
+            <label for="movieGenre">Genre & Category</label>
+            <select id="movieGenre">
+              <option value="Sci-Fi / Mind-Bending">Sci-Fi / Mind-Bending</option>
+              <option value="Psychological Thriller">Psychological Thriller</option>
+              <option value="Horror / Mystery">Horror / Mystery</option>
+              <option value="Crime / Neo-Noir">Crime / Neo-Noir</option>
+              <option value="Action / Survival">Action / Survival</option>
+              <option value="Drama / Tragedy">Drama / Tragedy</option>
+            </select>
+          </div>
+
+          <label>2. Script Duration Target</label>
+          <div class="duration-selector">
+            <div id="dur-5" class="duration-option active" onclick="setDuration(5)">
+              <div class="duration-title">⚡ 5 Minutes</div>
+              <div class="duration-sub">~750 Words • Fast Paced</div>
+            </div>
+            <div id="dur-10" class="duration-option" onclick="setDuration(10)">
+              <div class="duration-title">🔍 10 Minutes</div>
+              <div class="duration-sub">~1,500 Words • Deep Breakdown</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="movieTone">Storytelling Tone & Style</label>
+            <select id="movieTone">
+              <option value="Suspenseful & Dramatic">Suspenseful & Dramatic (Mystery Thriller)</option>
+              <option value="Analytical & Philosophical">Analytical & Philosophical (Ending Explained)</option>
+              <option value="Fast-Paced & Energetic">Fast-Paced & High Energy (Viral Recap)</option>
+              <option value="Dark & Atmospheric">Dark, Chilling & Atmospheric (Horror)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="movieInfo">3. Movie Synopsis & Key Highlights</label>
+            <textarea id="movieInfo" placeholder="Provide raw details: Plot summary, main character name, the main conflict, how the movie begins, and major revelations..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="endingTwist">Ending Twist / Hidden Meaning (Optional)</label>
+            <input type="text" id="endingTwist" placeholder="e.g. Did the spinning top fall? Was it all in his head?" />
+          </div>
+
+          <button id="btnGenerate" class="btn-generate" onclick="generateScript()">
+            <span id="btnGenIcon">⚡</span>
+            <span id="btnGenText">Generate Movie Explanation Script</span>
+          </button>
+
+          <div class="engine-banner">
+            <span id="activeEngineLabel">⚡ Engine: Built-in Cinematic Template</span>
+            <span class="engine-link" onclick="openModal('settingsModal')">Settings</span>
+          </div>
+        </div>
+
+        <!-- Right: English Storytelling Script Editor -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📝 English Storytelling Script Editor <span class="badge">STEP 2</span></h2>
+            <div class="editor-action-btns">
+              <button class="btn-sm btn-primary" onclick="copyFullScript()">📋 Copy Script</button>
+              <button class="btn-sm btn-success" onclick="saveCurrentProject()">💾 Save</button>
+            </div>
+          </div>
+
+          <div class="script-controls-bar">
+            <div class="stats-chips">
+              <div class="stat-chip">Words: <b id="statWords">0</b></div>
+              <div class="stat-chip">Est. Time: <b id="statTime">0m 0s</b></div>
+              <div class="stat-chip">Characters: <b id="statChars">0</b></div>
+            </div>
+            <div>
+              <button class="btn-sm" onclick="clearScriptEditor()">Clear</button>
+            </div>
+          </div>
+
+          <!-- Quick insert tags -->
+          <div class="quick-inserts">
+            <span style="font-size:0.72rem; color:var(--text-dim); display:flex; align-items:center;">Quick Cues:</span>
+            <button class="tag-insert" onclick="insertSnippet('[VO: Suspenseful Tone]')">+ [VO Tone]</button>
+            <button class="tag-insert" onclick="insertSnippet('[PAUSE - 2 SECONDS]')">+ [PAUSE]</button>
+            <button class="tag-insert" onclick="insertSnippet('[SCENE CUT: Climax]')">+ [SCENE CUT]</button>
+            <button class="tag-insert" onclick="insertSnippet('[SFX: Heartbeat Swell]')">+ [SFX]</button>
+            <button class="tag-insert" onclick="insertSnippet('[ON SCREEN TEXT: 10 Years Later]')">+ [TEXT]</button>
+          </div>
+
+          <div class="editor-wrapper">
+            <textarea id="scriptEditor" class="script-editor-textarea" placeholder="Your generated English movie explainer storytelling script will appear here. You can freely edit, re-write, and polish every single sentence..."></textarea>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- TAB 2: SCENE-BY-SCENE BREAKDOWN -->
+    <div id="tab-scenes" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🎬 Scene-by-Scene Visual Breakdown</h2>
+          <button class="btn-sm btn-primary" onclick="copyScenesText()">📋 Copy Scenes</button>
+        </div>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:16px;">
+          This breakdown pairs each act of your movie with exact video editing cues (visual suggestions, B-roll clips, and pacing) matched to your narration.
+        </p>
+
+        <div id="scenesContainer" class="scenes-container">
+          <div style="text-align:center; padding: 40px 10px; color:var(--text-muted);">
+            Generate a script in Step 1 to auto-generate your visual scene breakdown.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: VOICEOVER STUDIO & TELEPROMPTER -->
+    <div id="tab-voiceover" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🎙️ Voiceover Studio & Audio Teleprompter</h2>
+          <button class="btn-sm btn-primary" onclick="copyVoiceoverOnly()">📋 Copy Voiceover Only</button>
+        </div>
+
+        <div class="tts-controls">
+          <div class="tts-button-group">
+            <button id="btnTtsPlay" class="btn-tts" onclick="toggleTtsSpeech()">
+              ▶️ Listen Voiceover Preview
+            </button>
+            <button id="btnTtsStop" class="btn-tts stop" onclick="stopTtsSpeech()">
+              ⏹️ Stop
+            </button>
+          </div>
+
+          <div class="tts-speed-select">
+            <label for="ttsRate" style="margin:0;">Narration Speed:</label>
+            <select id="ttsRate" style="width: auto; padding: 4px 8px;" onchange="updateTtsRate()">
+              <option value="0.85">0.85x (Suspenseful / Slow)</option>
+              <option value="1.0" selected>1.0x (Natural Pace)</option>
+              <option value="1.15">1.15x (Fast Recap)</option>
+              <option value="1.25">1.25x (Viral Speed)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="vo-teleprompter">
+          <div id="voScriptView" class="vo-script-view">
+            Enter a movie and click "Generate Movie Explanation Script" to read along your script here.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: YOUTUBE SEO & SOCIAL PACK -->
+    <div id="tab-youtube" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🚀 YouTube SEO & Social Media Pack</h2>
+          <button class="btn-sm btn-primary" onclick="copyEntireYtPack()">📋 Copy Full Pack</button>
+        </div>
+        <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:16px;">
+          High-CTR YouTube titles, timestamps outline, engaging descriptions, and optimized viral hashtags.
+        </p>
+
+        <!-- Titles Section -->
+        <div class="yt-box">
+          <h3 style="font-size:0.9rem; color:var(--gold); margin-bottom:10px;">🔥 5 High-CTR YouTube Title Ideas</h3>
+          <div id="ytTitlesList">
+            <div class="yt-title-item"><span class="yt-title-type">CLICKBAIT</span> <span>Generate a script first to see optimized titles.</span></div>
+          </div>
+        </div>
+
+        <!-- Description Box -->
+        <div class="yt-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3 style="font-size:0.9rem; color:var(--gold);">📝 YouTube Video Description & Timestamps</h3>
+            <button class="btn-sm" onclick="copyElementText('ytDescriptionArea')">Copy Description</button>
+          </div>
+          <textarea id="ytDescriptionArea" style="min-height: 150px; font-size:0.85rem;" placeholder="YouTube description will be generated here..."></textarea>
+        </div>
+
+        <!-- Hashtags -->
+        <div class="yt-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3 style="font-size:0.9rem; color:var(--gold);">🏷️ Viral Tags & Hashtags</h3>
+            <button class="btn-sm" onclick="copyHashtags()">Copy All Tags</button>
+          </div>
+          <div id="hashtagsContainer" class="hashtags-cloud">
+            <span class="hashtag-pill">#MovieRecap</span>
+            <span class="hashtag-pill">#EndingExplained</span>
+            <span class="hashtag-pill">#MovieExplained</span>
+            <span class="hashtag-pill">#FilmReview</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- SAVED PROJECTS MODAL -->
+  <div id="projectsModal" class="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('projectsModal')">&times;</button>
+      <h3 class="modal-title">📁 Saved Movie Projects</h3>
+      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:14px;">
+        Projects are saved in your phone's browser storage (LocalStorage). No internet or database required.
+      </p>
+
+      <div id="projectsListContainer" class="projects-list">
+        <div style="text-align:center; padding: 20px; color:var(--text-dim);">No saved projects yet. Click "Save" after creating a script!</div>
+      </div>
+
+      <div style="margin-top:16px; display:flex; justify-content:space-between;">
+        <button class="btn-sm btn-gold" onclick="exportProjectsBackup()">📤 Export Backup (.json)</button>
+        <button class="btn-sm" onclick="closeModal('projectsModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FREE AI / ENGINE SETTINGS MODAL -->
+  <div id="settingsModal" class="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('settingsModal')">&times;</button>
+      <h3 class="modal-title">⚙️ AI Connection Settings</h3>
+      
+      <p style="font-size:0.84rem; color:#cbd5e1; line-height:1.6; margin-bottom:14px;">
+        <b>CineExplain AI</b> works completely offline with its <b>Built-in Algorithmic Script Engine</b>. 
+        If you want real-time cloud LLM generation, you can plug in a <b>100% Free Google Gemini API Key</b>.
+      </p>
+
+      <div class="form-group">
+        <label for="geminiApiKey">Google Gemini API Key (100% Free Tier)</label>
+        <input type="text" id="geminiApiKey" placeholder="AIzaSy..." />
+        <small style="color:var(--text-dim); display:block; margin-top:5px; font-size:0.75rem;">
+          Get your free key with a Google account at <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--gold);">aistudio.google.com</a>. Your key stays 100% private in your phone's browser.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="aiModelChoice">AI Model</label>
+        <select id="aiModelChoice">
+          <option value="gemini-2.5-flash">Gemini 2.5 Flash (Super Fast & Smart)</option>
+          <option value="gemini-1.5-flash">Gemini 1.5 Flash (Reliable Free Tier)</option>
+        </select>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; gap:10px; margin-top:20px;">
+        <button class="btn-sm btn-primary" style="flex:1; padding:10px;" onclick="saveApiSettings()">Save Connection</button>
+        <button class="btn-sm" style="padding:10px;" onclick="removeApiKey()">Reset to Built-in</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <span id="toastIcon">✅</span>
+    <span id="toastMessage">Done!</span>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    CineExplain AI &copy; 2026 • Standalone Single-File Movie Explainer Dashboard • Ready for YouTube, TikTok & Reels
+  </footer>
+
+  <script>
+    /* =====================================================================
+       CINEEXPLAIN AI — Core State & Controller
+       ===================================================================== */
+    const state = {
+      selectedDuration: 5, // 5 or 10 minutes
+      currentProjectId: null,
+      geminiApiKey: localStorage.getItem('cine_gemini_api_key') || '',
+      aiModel: localStorage.getItem('cine_ai_model') || 'gemini-2.5-flash',
+      ttsUtterance: null,
+      isSpeaking: false,
+      scenesData: [],
+      ytTitles: [],
+      ytHashtags: []
+    };
+
+    // DOM Ready Initialization
+    document.addEventListener('DOMContentLoaded', () => {
+      initEngineStatus();
+      initEditorWordCounter();
+      renderSavedProjects();
+
+      // Check if there's any autosaved draft
+      const draft = localStorage.getItem('cine_current_draft');
+      if (draft) {
+        try {
+          const parsed = JSON.parse(draft);
+          document.getElementById('movieTitle').value = parsed.title || '';
+          document.getElementById('movieGenre').value = parsed.genre || 'Sci-Fi / Mind-Bending';
+          document.getElementById('movieTone').value = parsed.tone || 'Suspenseful & Dramatic';
+          document.getElementById('movieInfo').value = parsed.info || '';
+          document.getElementById('endingTwist').value = parsed.twist || '';
+          if (parsed.script) {
+            document.getElementById('scriptEditor').value = parsed.script;
+            updateEditorStats();
+          }
+          if (parsed.duration) setDuration(parsed.duration);
+        } catch (e) {
+          console.error("Failed loading draft:", e);
+        }
+      }
+    });
+
+    /* =====================================================================
+       Tab Navigation
+       ===================================================================== */
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-pane').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+
+      const targetPane = document.getElementById(tabId);
+      if (targetPane) targetPane.classList.add('active');
+      if (btn) btn.classList.add('active');
+
+      if (tabId === 'tab-voiceover') {
+        renderVoiceoverTeleprompter();
+      }
+    }
+
+    /* =====================================================================
+       Duration Selection
+       ===================================================================== */
+    function setDuration(mins) {
+      state.selectedDuration = mins;
+      document.getElementById('dur-5').classList.toggle('active', mins === 5);
+      document.getElementById('dur-10').classList.toggle('active', mins === 10);
+      showToast(`Duration target set to ${mins} minutes`);
+    }
+
+    /* =====================================================================
+       Word Counter & Reading Speed Stats
+       ===================================================================== */
+    function initEditorWordCounter() {
+      const editor = document.getElementById('scriptEditor');
+      editor.addEventListener('input', () => {
+        updateEditorStats();
+        debounceAutoSave();
+      });
+      updateEditorStats();
+    }
+
+    function updateEditorStats() {
+      const text = document.getElementById('scriptEditor').value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      const chars = text.length;
+
+      // Average conversational storytelling speed: ~140 words per minute
+      const totalSeconds = Math.round((words / 140) * 60);
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById('statWords').textContent = words.toLocaleString();
+      document.getElementById('statChars').textContent = chars.toLocaleString();
+      document.getElementById('statTime').textContent = `${minutes}m ${seconds}s`;
+    }
+
+    function insertSnippet(snippet) {
+      const editor = document.getElementById('scriptEditor');
+      const start = editor.selectionStart;
+      const end = editor.selectionEnd;
+      const val = editor.value;
+
+      editor.value = val.substring(0, start) + "\n" + snippet + "\n" + val.substring(end);
+      editor.selectionStart = editor.selectionEnd = start + snippet.length + 2;
+      editor.focus();
+      updateEditorStats();
+    }
+
+    function clearScriptEditor() {
+      if (confirm("Clear current script editor? Make sure to save if you don't want to lose your work.")) {
+        document.getElementById('scriptEditor').value = "";
+        updateEditorStats();
+        showToast("Editor cleared");
+      }
+    }
+
+    /* =====================================================================
+       Demo Movie Filler
+       ===================================================================== */
+    function fillExampleMovie() {
+      document.getElementById('movieTitle').value = "Inception (2010)";
+      document.getElementById('movieGenre').value = "Sci-Fi / Mind-Bending";
+      document.getElementById('movieTone').value = "Suspenseful & Dramatic";
+      document.getElementById('movieInfo').value = "Dominic Cobb is a master thief who steals corporate secrets from deep within the subconscious during the dream state. He is offered a chance to have his criminal history erased in exchange for performing 'inception' — planting an idea into the mind of a CEO's son (Robert Fischer). Cobb builds an elite team including architect Ariadne, forger Eames, and point man Arthur, while battling the subconscious projection of his deceased wife Mal.";
+      document.getElementById('endingTwist').value = "Cobb completes the mission and returns home to see his children. He spins his totem (the spinning top) to test reality. As he walks away to hug his kids, the top wobbles, but the screen cuts to black before showing if it falls.";
+      setDuration(5);
+      showToast("Loaded sample movie details!");
+    }
+
+    /* =====================================================================
+       AI Engine Management (Gemini API vs Built-in Engine)
+       ===================================================================== */
+    function initEngineStatus() {
+      const badge = document.getElementById('aiEngineBadge');
+      const badgeText = document.getElementById('badgeEngineText');
+      const label = document.getElementById('activeEngineLabel');
+      const keyInput = document.getElementById('geminiApiKey');
+      const modelSelect = document.getElementById('aiModelChoice');
+
+      keyInput.value = state.geminiApiKey;
+      modelSelect.value = state.aiModel;
+
+      if (state.geminiApiKey && state.geminiApiKey.trim().length > 15) {
+        badge.classList.add('active-ai');
+        badgeText.textContent = "Gemini AI Active";
+        label.innerHTML = `🟢 <b>Connected to Google Gemini AI (${state.aiModel})</b>`;
+      } else {
+        badge.classList.remove('active-ai');
+        badgeText.textContent = "Built-in Engine";
+        label.innerHTML = `⚡ <b>Using Built-in Cinematic Template Engine (No API Key Required)</b>`;
+      }
+    }
+
+    function saveApiSettings() {
+      const key = document.getElementById('geminiApiKey').value.trim();
+      const model = document.getElementById('aiModelChoice').value;
+
+      state.geminiApiKey = key;
+      state.aiModel = model;
+      localStorage.setItem('cine_gemini_api_key', key);
+      localStorage.setItem('cine_ai_model', model);
+
+      initEngineStatus();
+      closeModal('settingsModal');
+      showToast(key ? "Gemini API Key Connected!" : "Using Built-in Engine", "success");
+    }
+
+    function removeApiKey() {
+      document.getElementById('geminiApiKey').value = "";
+      state.geminiApiKey = "";
+      localStorage.removeItem('cine_gemini_api_key');
+      initEngineStatus();
+      closeModal('settingsModal');
+      showToast("Switched back to Built-in Engine");
+    }
+
+    /* =====================================================================
+       MAIN GENERATOR CONTROLLER
+       ===================================================================== */
+    async function generateScript() {
+      const title = document.getElementById('movieTitle').value.trim();
+      const genre = document.getElementById('movieGenre').value;
+      const tone = document.getElementById('movieTone').value;
+      const info = document.getElementById('movieInfo').value.trim();
+      const twist = document.getElementById('endingTwist').value.trim();
+      const duration = state.selectedDuration;
+
+      if (!title) {
+        showToast("Please enter a movie title first!", "error");
+        document.getElementById('movieTitle').focus();
+        return;
+      }
+
+      const btn = document.getElementById('btnGenerate');
+      const btnIcon = document.getElementById('btnGenIcon');
+      const btnText = document.getElementById('btnGenText');
+
+      btn.disabled = true;
+      btnIcon.innerHTML = `<div class="spinner"></div>`;
+      btnText.textContent = "Crafting Cinematic Script...";
+
+      try {
+        let scriptResult = "";
+        let isUsingGemini = Boolean(state.geminiApiKey && state.geminiApiKey.trim().length > 15);
+
+        if (isUsingGemini) {
+          // Live API Call to Google Gemini
+          try {
+            scriptResult = await callGeminiAPI(title, genre, tone, info, twist, duration);
+          } catch (apiErr) {
+            console.warn("Gemini API call failed, falling back to built-in generator:", apiErr);
+            showToast(`API call failed (${apiErr.message}). Using built-in generator.`, "error");
+            scriptResult = generateBuiltInCinematicScript(title, genre, tone, info, twist, duration);
+          }
+        } else {
+          // Instant Built-in Algorithmic Storytelling Generator
+          await new Promise(r => setTimeout(r, 600)); // Natural UX pause
+          scriptResult = generateBuiltInCinematicScript(title, genre, tone, info, twist, duration);
+        }
+
+        // Populate Script Editor
+        document.getElementById('scriptEditor').value = scriptResult;
+        updateEditorStats();
+
+        // Generate Scene Breakdown Cards
+        buildSceneBreakdown(title, genre, info, twist, duration);
+
+        // Generate YouTube Pack
+        buildYouTubePack(title, genre, info, twist);
+
+        showToast("Movie script generated successfully!", "success");
+
+        // Auto save to local storage
+        autoSaveProjectData();
+
+      } catch (err) {
+        console.error(err);
+        showToast("Error generating script: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btnIcon.textContent = "⚡";
+        btnText.textContent = "Generate Movie Explanation Script";
+      }
+    }
+
+    /* =====================================================================
+       BUILT-IN CINEMATIC STORYTELLING GENERATOR
+       (Works 100% Offline, Zero Budget, High Quality Structure)
+       ===================================================================== */
+    function generateBuiltInCinematicScript(title, genre, tone, info, twist, duration) {
+      const targetWords = duration === 10 ? 1450 : 780;
+      const cleanInfo = info || "a desperate protagonist thrust into an impossible situation where reality and deception blur";
+      const cleanTwist = twist || "the revelation that nothing was as it seemed from the opening frame";
+
+      const hookLeadIns = [
+        `What if the most dangerous secret in the world was already trapped inside your own head?`,
+        `Imagine waking up in a reality where every single person you trust is playing a part in an elaborate lie.`,
+        `Most movies give you answers, but today's story leaves you questioning your very own sanity.`,
+        `Before we jump in, prepare yourself—because the ending of this film will completely shatter everything you thought you understood.`
+      ];
+      const randomHook = hookLeadIns[Math.floor(Math.random() * hookLeadIns.length)];
+
+      let script = `[TITLE: ${title.toUpperCase()} — THE ULTIMATE MOVIE EXPLANATION & RECAP]
+[TARGET DURATION: ${duration} MINUTES | STYLE: ${tone} | GENRE: ${genre}]
+
+==================================================
+ACT I: THE HOOK & THE SETUP (0:00 - ${duration === 10 ? "2:30" : "1:15"})
+==================================================
+
+[VO: ${tone}]
+[SFX: Low, vibrating sub-bass rumble]
+${randomHook}
+
+Welcome back to CineExplain. Today, we are dissecting "${title}", a masterclass in ${genre.toLowerCase()} storytelling that kept millions on the edge of their seats.
+
+[SCENE CUT: Opening Sequence]
+Our story plunges us straight into the heart of the action. We meet our central figure, navigating a world where the stakes couldn't be higher. Based on the premise: ${cleanInfo}. 
+
+[VO TONE: Analytical & Intriguing]
+Right from the opening sequence, the filmmaker leaves subtle visual breadcrumbs that most casual viewers completely miss on their first viewing. Notice the recurring motifs, the eerie lighting, and the tension simmering beneath every seemingly mundane conversation. Every character introduced is carrying a secret, and no one is who they claim to be.
+
+[PAUSE - 2 SECONDS]
+
+==================================================
+ACT II: THE RISING CONFLICT & THE SPIRAL (${duration === 10 ? "2:30 - 6:30" : "1:15 - 3:15"})
+==================================================
+
+[SFX: Accelerating heartbeat tempo]
+As the second act unfolds, the fragile balance begins to fracture. The protagonist's initial plan encounters catastrophic friction. Every solution they attempt creates two deeper, deadlier problems.
+
+[SCENE CUT: The Midpoint Confrontation]
+The psychological weight hits a boiling point. The protagonist realizes they aren't merely fighting an external adversary—they are trapped in an escalating chess match where their own memories, doubts, and vulnerabilities are being weaponized against them. 
+
+[VO: Tense, Whispered Delivery]
+"If we don't finish this right now, none of us are ever going home."
+
+Look closely at this moment: the narrative shifts from a simple struggle for survival into an existential nightmare. The walls are closing in, allies turn into potential betrayers, and the clock is ticking down to an irreversible deadline.
+
+${duration === 10 ? `
+[EXTENDED ANALYSIS: THE DEEPER SUBTEXT]
+What elevates "${title}" above standard ${genre.toLowerCase()} films is its psychological subtext. The antagonist isn't simply evil for the sake of drama; they reflect the deep unresolved guilt and trauma that our main character refuses to confront. Every obstacle they encounter mirrors an internal fracture, forcing both the characters and the audience to wonder: can anyone truly escape what they've done?
+` : ""}
+
+==================================================
+ACT III: THE CLIMAX & THE COLLAPSE (${duration === 10 ? "6:30 - 8:45" : "3:15 - 4:15"})
+==================================================
+
+[SFX: Deafening orchestral crescendo]
+[SCENE CUT: The Final Showdown]
+Everything has led to this singular, breathless confrontation. Every sub-plot converges into an explosive clash where every deception is stripped bare. 
+
+[VO: Rapid, high-intensity narration]
+The pieces of the puzzle violently click into place. As the final gamble is unleashed, the tension is so thick you could cut it with a knife. Sacrifices are made that cannot be undone. And just when you think our protagonist has secured their redemption—the film drops its devastating final card.
+
+==================================================
+ACT IV: THE ENDING EXPLAINED & HIDDEN MEANING (${duration === 10 ? "8:45 - 10:00" : "4:15 - 5:00"})
+==================================================
+
+[VO: Slow, thoughtful, lingering tone]
+[SFX: Eerie ambient synth pad]
+Now, let's talk about that mind-bending final twist: ${cleanTwist}.
+
+What does this ending actually signify? 
+When you look back at the beginning with this revelation in mind, every single piece of dialogue takes on a chilling double meaning. The filmmaker wasn't just telling a story about survival—they were asking an unsettling question about human nature, guilt, and the illusions we create to survive our own reality.
+
+Was it a victory, or did our hero trade one cage for another?
+
+[VO: Outro Call to Action]
+Drop a comment below with your personal theory: do you believe the outcome was real, or was it all an illusion? 
+If you enjoyed this breakdown of "${title}", smash that like button, subscribe to CineExplain AI, and hit the bell icon so you never miss another deep-dive recap. Until next time, keep watching between the frames.`;
+
+      return script;
+    }
+
+    /* =====================================================================
+       GOOGLE GEMINI FREE API CALL (Client-Side Direct)
+       ===================================================================== */
+    async function callGeminiAPI(title, genre, tone, info, twist, duration) {
+      const targetWords = duration === 10 ? 1400 : 750;
+      const model = state.aiModel || 'gemini-2.5-flash';
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`;
+
+      const systemPrompt = `You are an elite YouTube Movie Explainer & Scriptwriter for top recap channels like Mystery Recapped and Movie Recaps.
+Write a full, cinematic, engaging English movie explanation script formatted with scene cuts, sound effect cues, and voiceover cues.
+Movie Title: "${title}"
+Genre: ${genre}
+Tone: ${tone}
+Duration Target: Approximately ${duration} minutes (Target word count: around ${targetWords} words).
+Provided Plot details: ${info || "General high tension cinematic plot"}
+Ending twist/explanation: ${twist || "Explain the thematic ending thoroughly"}
+
+Format the response cleanly with clear acts:
+[VO: cue]
+[SFX: cue]
+[SCENE CUT: cue]
+Act I: Hook & Setup
+Act II: The Rising Conflict & Twist
+Act III: The Climax
+Act IV: The Ending Explained & Hidden Meaning
+Closing Call to Action for YouTube.
+
+Return only the script text. Do not wrap in markdown quotes.`;
+
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{
+            parts: [{ text: systemPrompt }]
+          }],
+          generationConfig: {
+            temperature: 0.7,
+            maxOutputTokens: duration === 10 ? 4096 : 2048
+          }
+        })
+      });
+
+      if (!response.ok) {
+        const errJson = await response.json().catch(() => ({}));
+        throw new Error(errJson.error?.message || `HTTP ${response.status}`);
+      }
+
+      const data = await response.json();
+      const generatedText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!generatedText) throw new Error("No script returned by Gemini API.");
+      return generatedText;
+    }
+
+    /* =====================================================================
+       SCENE-BY-SCENE BREAKDOWN BUILDER
+       ===================================================================== */
+    function buildSceneBreakdown(title, genre, info, twist, duration) {
+      const container = document.getElementById('scenesContainer');
+      const timeScale = duration === 10 ? 
+        ["0:00 - 1:30", "1:30 - 4:00", "4:00 - 7:30", "7:30 - 9:00", "9:00 - 10:00"] :
+        ["0:00 - 0:45", "0:45 - 2:00", "2:00 - 3:30", "3:30 - 4:15", "4:15 - 5:00"];
+
+      const scenes = [
+        {
+          act: "Hook & Cold Open",
+          cssClass: "act-1",
+          time: timeScale[0],
+          visual: "⚡ FAST CUTS: Dark establishing shots of the city/setting, close-up of protagonist's terrified eyes, ominous title card.",
+          narration: `Hook the audience within the first 5 seconds. Introduce the impossible dilemma in "${title}" that defies explanation.`
+        },
+        {
+          act: "Act I: Normal World & Inciting Incident",
+          cssClass: "act-1",
+          time: timeScale[1],
+          visual: "🎬 MEDIUM SHOT: Everyday routine shattered. Key character introduces the core mission or forbidden contract.",
+          narration: `Introduce the rules of this universe and the primary stakes: ${info ? info.slice(0, 160) + '...' : 'A normal life turns into an inescapable nightmare.'}`
+        },
+        {
+          act: "Act II: The Rising Tension & The Point of No Return",
+          cssClass: "act-2",
+          time: timeScale[2],
+          visual: "🚨 HIGH SUSPENSE: Fast-paced editing montage, split screens of tracking clues, escalating confrontations.",
+          narration: `The mission spirals completely out of control. Deceptions are exposed, and the hunter becomes the hunted.`
+        },
+        {
+          act: "Act III: The Climax & Final Confrontation",
+          cssClass: "act-3",
+          time: timeScale[3],
+          visual: "💥 MAXIMUM DRAMA: Explosive showdown, slow-motion framing, heart-stopping revelation as music cuts completely silent.",
+          narration: `All narrative threads violently collide. The protagonist makes their ultimate sacrifice or unmasks the true mastermind.`
+        },
+        {
+          act: "Ending Explained & Thematic Breakdown",
+          cssClass: "ending",
+          time: timeScale[4],
+          visual: "🔍 CINEMATIC RETROSPECTIVE: Zoom in on the final lingering frame, side-by-side comparison of early clues and the final twist.",
+          narration: `Unpack the philosophical meaning: ${twist || 'The twist proves that reality itself was altered, leaving viewers debating.'}`
+        }
+      ];
+
+      state.scenesData = scenes;
+
+      let html = "";
+      scenes.forEach((sc, i) => {
+        html += `
+          <div class="scene-card ${sc.cssClass}">
+            <div class="scene-head">
+              <span class="scene-number">Scene ${i + 1}: ${sc.act}</span>
+              <span class="scene-timestamp">⏱️ ${sc.time}</span>
+            </div>
+            <div class="scene-visual-cue"><b>VISUAL EDITING CUE:</b> ${sc.visual}</div>
+            <div class="scene-narration"><b>NARRATION BEAT:</b> ${sc.narration}</div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    /* =====================================================================
+       VOICEOVER STUDIO & WEB SPEECH SYNTHESIS (TTS)
+       ===================================================================== */
+    function renderVoiceoverTeleprompter() {
+      const script = document.getElementById('scriptEditor').value.trim();
+      const container = document.getElementById('voScriptView');
+
+      if (!script) {
+        container.innerHTML = `<span style="color:var(--text-dim);">No script available yet. Write or generate one in Step 1 first!</span>`;
+        return;
+      }
+
+      // Format script with highlighted cue tags
+      let formatted = script
+        .replace(/\[VO:[^\]]+\]/gi, match => `<span class="vo-cue">${match}</span>`)
+        .replace(/\[SFX:[^\]]+\]/gi, match => `<span class="vo-cue" style="color:#60a5fa; background:rgba(96,165,250,0.1);">${match}</span>`)
+        .replace(/\[SCENE CUT:[^\]]+\]/gi, match => `<span class="vo-cue" style="color:#f87171; background:rgba(248,113,113,0.1);">${match}</span>`)
+        .replace(/\[PAUSE[^\]]*\]/gi, match => `<span class="vo-cue" style="color:#a78bfa; background:rgba(167,139,250,0.1);">${match}</span>`);
+
+      container.innerHTML = formatted;
+    }
+
+    function toggleTtsSpeech() {
+      if (!('speechSynthesis' in window)) {
+        showToast("Speech synthesis is not supported on this browser", "error");
+        return;
+      }
+
+      if (state.isSpeaking) {
+        stopTtsSpeech();
+        return;
+      }
+
+      const script = document.getElementById('scriptEditor').value.trim();
+      if (!script) {
+        showToast("Generate a script first to play voiceover!", "error");
+        return;
+      }
+
+      // Strip technical cues like [VO: ...], [SCENE CUT: ...], etc. for natural speech reading
+      const cleanNarration = script.replace(/\[.*?\]/g, ' ').replace(/={3,}/g, ' ');
+
+      window.speechSynthesis.cancel(); // clear queue
+
+      const utterance = new SpeechSynthesisUtterance(cleanNarration);
+      utterance.rate = parseFloat(document.getElementById('ttsRate').value) || 1.0;
+      utterance.pitch = 1.0;
+
+      // Select an English voice if available
+      const voices = window.speechSynthesis.getVoices();
+      const engVoice = voices.find(v => v.lang.startsWith('en')) || voices[0];
+      if (engVoice) utterance.voice = engVoice;
+
+      utterance.onstart = () => {
+        state.isSpeaking = true;
+        document.getElementById('btnTtsPlay').innerHTML = "⏸️ Pause Voiceover";
+        document.getElementById('btnTtsPlay').classList.add('stop');
+        showToast("Voiceover narration started", "success");
+      };
+
+      utterance.onend = utterance.onerror = () => {
+        state.isSpeaking = false;
+        document.getElementById('btnTtsPlay').innerHTML = "▶️ Listen Voiceover Preview";
+        document.getElementById('btnTtsPlay').classList.remove('stop');
+      };
+
+      state.ttsUtterance = utterance;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopTtsSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      state.isSpeaking = false;
+      document.getElementById('btnTtsPlay').innerHTML = "▶️ Listen Voiceover Preview";
+      document.getElementById('btnTtsPlay').classList.remove('stop');
+      showToast("Voiceover stopped");
+    }
+
+    function updateTtsRate() {
+      if (state.isSpeaking) {
+        stopTtsSpeech();
+        toggleTtsSpeech();
+      }
+    }
+
+    /* =====================================================================
+       YOUTUBE SEO & SOCIAL PACK BUILDER
+       ===================================================================== */
+    function buildYouTubePack(title, genre, info, twist) {
+      const cleanTitle = title || "The Movie";
+
+      // 5 High-CTR YouTube Title Variations
+      const titles = [
+        { type: "VIRAL HOOK", text: `${cleanTitle} Ending Explained (You Missed The Real Meaning!)` },
+        { type: "INTRIGUE", text: `Why The Ending Of ${cleanTitle} Confused Everyone` },
+        { type: "DEEP DIVE", text: `${cleanTitle} (${new Date().getFullYear()}) Recap & Complete Scene Breakdown` },
+        { type: "PSYCHOLOGICAL", text: `The Hidden Twist in ${cleanTitle} Changes EVERYTHING` },
+        { type: "FAST RECAP", text: `${cleanTitle} Explained In Under ${state.selectedDuration} Minutes` }
+      ];
+      state.ytTitles = titles;
+
+      const titlesContainer = document.getElementById('ytTitlesList');
+      titlesContainer.innerHTML = titles.map(t => `
+        <div class="yt-title-item">
+          <div><span class="yt-title-type">${t.type}</span> <span>${t.text}</span></div>
+          <button class="btn-sm" onclick="copyText('${t.text.replace(/'/g, "\\'")}')">Copy</button>
+        </div>
+      `).join('');
+
+      // YouTube Description
+      const descArea = document.getElementById('ytDescriptionArea');
+      const timeStamps = state.selectedDuration === 10 ?
+        `⏱️ TIMESTAMPS:
+0:00 - The Cold Open & The Hook
+1:30 - Act I: The Normal World & Setup
+4:00 - Act II: The Rising Danger & Point of No Return
+7:30 - Act III: The Climax & Unmasking
+8:45 - The Mind-Blowing Ending Explained
+9:45 - Final Thoughts & Channel Outro` :
+        `⏱️ TIMESTAMPS:
+0:00 - The Impossible Dilemma
+0:45 - Act I: The Setup
+2:00 - Act II: The Conflict Escalates
+3:30 - Act III: The Climax
+4:15 - The Ending Explained`;
+
+      descArea.value = `Here is the complete movie explanation and recap for "${cleanTitle}". We break down the plot, analyze every hidden clue, and explain what that shocking final scene actually meant!
+
+${timeStamps}
+
+🔔 Subscribe to CineExplain AI for weekly movie explanations, hidden details, and scene breakdowns!
+👍 Leave a like if this helped you understand the ending.
+
+#${cleanTitle.replace(/[^a-zA-Z0-9]/g, '')} #MovieExplained #EndingExplained #FilmAnalysis`;
+
+      // Hashtags
+      const rawTags = [
+        `#${cleanTitle.replace(/[^a-zA-Z0-9]/g, '')}`,
+        "#MovieRecap",
+        "#EndingExplained",
+        "#MovieExplained",
+        "#FilmTheories",
+        "#CinemaBreakdown",
+        "#PlotTwist",
+        "#SciFiMovies",
+        "#ThrillerRecap",
+        "#CineExplainAI",
+        "#ViralRecap",
+        "#BehindTheScenes"
+      ];
+      state.ytHashtags = rawTags;
+
+      const hashtagsContainer = document.getElementById('hashtagsContainer');
+      hashtagsContainer.innerHTML = rawTags.map(tag => `
+        <span class="hashtag-pill" onclick="copyText('${tag}')">${tag}</span>
+      `).join('');
+    }
+
+    /* =====================================================================
+       COPY UTILITIES & CLIPBOARD
+       ===================================================================== */
+    function copyText(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          showToast("Copied to clipboard!", "success");
+        }).catch(() => fallbackCopy(txt));
+      } else {
+        fallbackCopy(txt);
+      }
+    }
+
+    function fallbackCopy(txt) {
+      const el = document.createElement('textarea');
+      el.value = txt;
+      el.style.position = 'fixed';
+      el.style.opacity = '0';
+      document.body.appendChild(el);
+      el.select();
+      try {
+        document.execCommand('copy');
+        showToast("Copied to clipboard!", "success");
+      } catch (err) {
+        showToast("Failed to copy", "error");
+      }
+      document.body.removeChild(el);
+    }
+
+    function copyFullScript() {
+      const script = document.getElementById('scriptEditor').value.trim();
+      if (!script) {
+        showToast("No script to copy!", "error");
+        return;
+      }
+      copyText(script);
+    }
+
+    function copyVoiceoverOnly() {
+      const script = document.getElementById('scriptEditor').value.trim();
+      if (!script) {
+        showToast("No script to copy!", "error");
+        return;
+      }
+      // Remove all bracketed cues and dividers
+      const voOnly = script
+        .replace(/\[.*?\]/g, '')
+        .replace(/={3,}/g, '')
+        .replace(/\n\s*\n\s*\n/g, '\n\n')
+        .trim();
+      copyText(voOnly);
+    }
+
+    function copyScenesText() {
+      if (!state.scenesData.length) {
+        showToast("Generate a breakdown first!", "error");
+        return;
+      }
+      const text = state.scenesData.map((s, idx) => `
+SCENE ${idx + 1}: ${s.act} (${s.time})
+VISUAL: ${s.visual}
+NARRATION: ${s.narration}
+      `.trim()).join('\n\n');
+      copyText(text);
+    }
+
+    function copyElementText(id) {
+      const el = document.getElementById(id);
+      if (el) copyText(el.value || el.innerText);
+    }
+
+    function copyHashtags() {
+      if (!state.ytHashtags.length) {
+        showToast("No hashtags generated yet!", "error");
+        return;
+      }
+      copyText(state.ytHashtags.join(' '));
+    }
+
+    function copyEntireYtPack() {
+      const title = document.getElementById('movieTitle').value || "Movie";
+      const titles = state.ytTitles.map(t => `• [${t.type}] ${t.text}`).join('\n');
+      const desc = document.getElementById('ytDescriptionArea').value;
+      const tags = state.ytHashtags.join(' ');
+
+      const pack = `=== YOUTUBE SEO PACK FOR: ${title} ===\n\nTITLES:\n${titles}\n\nDESCRIPTION:\n${desc}\n\nTAGS:\n${tags}`;
+      copyText(pack);
+    }
+
+    /* =====================================================================
+       LOCAL STORAGE & PROJECT MANAGEMENT
+       ===================================================================== */
+    let autoSaveTimer = null;
+    function debounceAutoSave() {
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(() => {
+        autoSaveProjectData();
+      }, 1500);
+    }
+
+    function autoSaveProjectData() {
+      const draft = {
+        title: document.getElementById('movieTitle').value,
+        genre: document.getElementById('movieGenre').value,
+        tone: document.getElementById('movieTone').value,
+        info: document.getElementById('movieInfo').value,
+        twist: document.getElementById('endingTwist').value,
+        script: document.getElementById('scriptEditor').value,
+        duration: state.selectedDuration,
+        updatedAt: new Date().toISOString()
+      };
+      localStorage.setItem('cine_current_draft', JSON.stringify(draft));
+    }
+
+    function saveCurrentProject() {
+      const title = document.getElementById('movieTitle').value.trim();
+      const script = document.getElementById('scriptEditor').value.trim();
+
+      if (!title) {
+        showToast("Enter a movie title to save project!", "error");
+        return;
+      }
+
+      const projects = getStoredProjects();
+      const projectId = state.currentProjectId || 'proj_' + Date.now();
+
+      const project = {
+        id: projectId,
+        title: title,
+        genre: document.getElementById('movieGenre').value,
+        tone: document.getElementById('movieTone').value,
+        info: document.getElementById('movieInfo').value,
+        twist: document.getElementById('endingTwist').value,
+        script: script,
+        duration: state.selectedDuration,
+        wordCount: script ? script.split(/\s+/).length : 0,
+        savedAt: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+
+      const existingIndex = projects.findIndex(p => p.id === projectId);
+      if (existingIndex >= 0) {
+        projects[existingIndex] = project;
+      } else {
+        projects.unshift(project);
+      }
+
+      state.currentProjectId = projectId;
+      localStorage.setItem('cine_projects_list', JSON.stringify(projects));
+      renderSavedProjects();
+      showToast(`Saved "${title}" to projects!`, "success");
+    }
+
+    function getStoredProjects() {
+      try {
+        return JSON.parse(localStorage.getItem('cine_projects_list')) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function renderSavedProjects() {
+      const projects = getStoredProjects();
+      const container = document.getElementById('projectsListContainer');
+
+      if (!projects.length) {
+        container.innerHTML = `<div style="text-align:center; padding: 25px 10px; color:var(--text-dim);">No saved projects yet. Click "Save" after creating your script!</div>`;
+        return;
+      }
+
+      container.innerHTML = projects.map(p => `
+        <div class="project-item">
+          <div>
+            <div class="project-name">${escapeHtml(p.title)}</div>
+            <div class="project-meta">
+              <span>⏱️ ${p.duration} mins</span>
+              <span>📝 ${p.wordCount || 0} words</span>
+              <span>📅 ${p.savedAt || ''}</span>
+            </div>
+          </div>
+          <div class="project-actions">
+            <button class="btn-sm btn-gold" onclick="loadProject('${p.id}')">Load</button>
+            <button class="btn-sm" style="color:#ef4444;" onclick="deleteProject('${p.id}')">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadProject(id) {
+      const projects = getStoredProjects();
+      const proj = projects.find(p => p.id === id);
+      if (!proj) return;
+
+      document.getElementById('movieTitle').value = proj.title || '';
+      document.getElementById('movieGenre').value = proj.genre || 'Sci-Fi / Mind-Bending';
+      document.getElementById('movieTone').value = proj.tone || 'Suspenseful & Dramatic';
+      document.getElementById('movieInfo').value = proj.info || '';
+      document.getElementById('endingTwist').value = proj.twist || '';
+      document.getElementById('scriptEditor').value = proj.script || '';
+
+      if (proj.duration) setDuration(proj.duration);
+      state.currentProjectId = proj.id;
+
+      updateEditorStats();
+      buildSceneBreakdown(proj.title, proj.genre, proj.info, proj.twist, proj.duration || 5);
+      buildYouTubePack(proj.title, proj.genre, proj.info, proj.twist);
+
+      closeModal('projectsModal');
+      showToast(`Loaded project: "${proj.title}"`, "success");
+    }
+
+    function deleteProject(id) {
+      if (!confirm("Are you sure you want to delete this saved project?")) return;
+      let projects = getStoredProjects();
+      projects = projects.filter(p => p.id !== id);
+      localStorage.setItem('cine_projects_list', JSON.stringify(projects));
+      if (state.currentProjectId === id) state.currentProjectId = null;
+      renderSavedProjects();
+      showToast("Project deleted");
+    }
+
+    function exportProjectsBackup() {
+      const projects = getStoredProjects();
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(projects, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", `cineexplain_backup_${Date.now()}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+      showToast("Exported project backup file");
+    }
+
+    /* =====================================================================
+       MODAL CONTROLS & UTILITIES
+       ===================================================================== */
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.add('open');
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.classList.remove('open');
+    }
+
+    function showToast(msg, type = "info") {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toastMessage');
+      const iconEl = document.getElementById('toastIcon');
+
+      msgEl.textContent = msg;
+      toast.className = 'toast';
+
+      if (type === 'success') {
+        toast.classList.add('toast-success');
+        iconEl.textContent = '✅';
+      } else if (type === 'error') {
+        toast.classList.add('toast-error');
+        iconEl.textContent = '⚠️';
+      } else {
+        iconEl.textContent = 'ℹ️';
+      }
+
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
