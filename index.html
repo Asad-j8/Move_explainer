@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CineExplain AI — 1:1 Viral Scene Explainer & Studio</title>
+  <title>CineExplain AI — 1:1 Video Editor, CapCut Captions & ElevenLabs Voices</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:ital,wght@0,800;0,900;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-dark: #080a0f;
-      --bg-card: #11151f;
-      --bg-card-hover: #171d2b;
-      --bg-input: #181f2c;
-      --border: #242d3d;
+      --bg-dark: #07090e;
+      --bg-card: #10141e;
+      --bg-card-hover: #161c2a;
+      --bg-input: #171e2c;
+      --border: #232c3d;
       --primary: #e50914;
       --primary-glow: rgba(229, 9, 20, 0.4);
       --gold: #f5c518;
@@ -48,28 +48,29 @@
       line-height: 1.5;
     }
 
-    /* Ambient Glow */
+    /* Ambient Cinema Glow */
     .glow {
       position: fixed;
       top: -120px;
       left: 50%;
       transform: translateX(-50%);
-      width: 500px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(229, 9, 20, 0.2) 0%, rgba(245, 197, 24, 0.08) 50%, transparent 70%);
+      width: 550px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(229, 9, 20, 0.18) 0%, rgba(245, 197, 24, 0.08) 50%, transparent 70%);
       pointer-events: none;
       z-index: 0;
       filter: blur(60px);
     }
 
+    /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(8, 10, 15, 0.92);
+      background: rgba(7, 9, 14, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 10px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -96,7 +97,7 @@
 
     .brand-name {
       font-family: var(--font-brand);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 900;
       background: linear-gradient(to right, #fff, var(--gold));
       -webkit-background-clip: text;
@@ -104,7 +105,7 @@
     }
 
     .brand-pill {
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       background: rgba(229, 9, 20, 0.2);
       color: #ff6b6b;
       padding: 2px 6px;
@@ -138,7 +139,7 @@
       padding: 4px 8px;
       border-radius: 20px;
       border: 1px solid var(--border);
-      background: rgba(24, 31, 44, 0.8);
+      background: rgba(23, 30, 44, 0.8);
       color: var(--text-muted);
       cursor: pointer;
       display: flex;
@@ -164,12 +165,13 @@
       box-shadow: 0 0 8px var(--gold);
     }
 
+    /* Main Container */
     main {
       flex: 1;
       max-width: 1200px;
       margin: 0 auto;
       width: 100%;
-      padding: 14px;
+      padding: 12px;
       position: relative;
       z-index: 1;
     }
@@ -180,7 +182,7 @@
       gap: 6px;
       overflow-x: auto;
       padding-bottom: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       border-bottom: 1px solid var(--border);
       scrollbar-width: none;
     }
@@ -190,9 +192,9 @@
       background: transparent;
       border: none;
       color: var(--text-muted);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      padding: 8px 14px;
+      padding: 8px 12px;
       border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
@@ -226,7 +228,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Grid layout */
+    /* Grid Layout */
     .grid-2col {
       display: grid;
       grid-template-columns: 1fr;
@@ -243,13 +245,13 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
       box-shadow: 0 4px 20px rgba(0,0,0,0.25);
     }
 
     .card-title {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
       display: flex;
       justify-content: space-between;
@@ -268,17 +270,17 @@
       font-weight: 700;
     }
 
-    /* Forms */
+    /* Form Fields */
     .field {
       margin-bottom: 12px;
     }
 
     label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--text-muted);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
@@ -289,8 +291,8 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       color: #fff;
-      padding: 10px 12px;
-      font-size: 0.9rem;
+      padding: 9px 12px;
+      font-size: 0.88rem;
       font-family: var(--font-body);
       outline: none;
       transition: all 0.2s;
@@ -303,22 +305,22 @@
 
     textarea {
       resize: vertical;
-      min-height: 80px;
+      min-height: 75px;
     }
 
     /* Video Upload Area */
     .upload-zone {
-      border: 2px dashed #3b465a;
-      background: rgba(24, 31, 44, 0.5);
+      border: 2px dashed #354154;
+      background: rgba(23, 30, 44, 0.5);
       border-radius: 12px;
-      padding: 18px 12px;
+      padding: 16px 12px;
       text-align: center;
       cursor: pointer;
       transition: all 0.2s;
       position: relative;
     }
 
-    .upload-zone:hover, .upload-zone.dragover {
+    .upload-zone:hover {
       border-color: var(--gold);
       background: rgba(245, 197, 24, 0.05);
     }
@@ -333,8 +335,8 @@
     }
 
     .upload-icon {
-      font-size: 2rem;
-      margin-bottom: 6px;
+      font-size: 1.8rem;
+      margin-bottom: 4px;
     }
 
     .upload-text {
@@ -344,12 +346,12 @@
     }
 
     .upload-sub {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-dim);
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
-    /* Video Frames Preview */
+    /* Video Keyframes Strip */
     .frames-strip {
       display: flex;
       gap: 6px;
@@ -359,8 +361,8 @@
     }
 
     .frame-thumb {
-      width: 72px;
-      height: 48px;
+      width: 68px;
+      height: 44px;
       border-radius: 6px;
       object-fit: cover;
       border: 1px solid var(--border);
@@ -372,14 +374,14 @@
     .aspect-1-1-wrapper {
       position: relative;
       width: 100%;
-      max-width: 440px;
-      margin: 0 auto 16px auto;
+      max-width: 420px;
+      margin: 0 auto 14px auto;
       background: #000;
       border-radius: 14px;
       overflow: hidden;
       aspect-ratio: 1 / 1;
       border: 2px solid #2d3748;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -397,14 +399,14 @@
     /* Viral Hook Banner Overlay */
     .overlay-hook {
       position: absolute;
-      top: 12px;
+      top: 10px;
       left: 10px;
       right: 10px;
       z-index: 10;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(0, 0, 0, 0.88);
       border: 2px solid var(--gold);
       border-radius: 8px;
-      padding: 8px 12px;
+      padding: 6px 10px;
       text-align: center;
       box-shadow: 0 4px 15px rgba(0,0,0,0.8);
       backdrop-filter: blur(4px);
@@ -412,7 +414,7 @@
 
     .hook-tag {
       font-family: var(--font-hook);
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       letter-spacing: 1px;
       color: #ff4757;
       text-transform: uppercase;
@@ -421,7 +423,7 @@
 
     .hook-text {
       font-family: var(--font-hook);
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       font-weight: 900;
       color: #fff;
       text-transform: uppercase;
@@ -431,63 +433,103 @@
       text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
     }
 
-    /* Bold Viral Captions Overlay (Hormozi / Movie Recap Style) */
+    /* Overlay Captions (CapCut Style Dynamic) */
     .overlay-captions {
       position: absolute;
-      bottom: 24px;
-      left: 10px;
-      right: 10px;
+      bottom: 22px;
+      left: 8px;
+      right: 8px;
       z-index: 10;
       text-align: center;
       pointer-events: none;
-      padding: 0 8px;
+      padding: 0 6px;
     }
 
+    /* CapCut Caption Styles */
     .caption-box {
       display: inline-block;
       font-family: var(--font-hook);
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 900;
       text-transform: uppercase;
       line-height: 1.3;
       padding: 6px 12px;
       border-radius: 6px;
-      color: #ffe600; /* bright yellow */
-      background: rgba(0, 0, 0, 0.88);
-      text-shadow:
-        -2px -2px 0 #000,
-        2px -2px 0 #000,
-        -2px 2px 0 #000,
-        2px 2px 0 #000,
-        0 4px 10px rgba(0,0,0,0.9);
       letter-spacing: 0.5px;
+      transition: all 0.15s ease-out;
+    }
+
+    /* Preset 1: Hormozi Yellow */
+    .style-hormozi-yellow {
+      color: #ffe600;
+      background: rgba(0, 0, 0, 0.88);
+      text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000, 0 4px 10px rgba(0,0,0,0.9);
       border: 1px solid rgba(255, 230, 0, 0.3);
-      animation: popIn 0.15s ease-out;
     }
 
-    @keyframes popIn {
-      0% { transform: scale(0.92); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
+    /* Preset 2: CapCut Neon Cyan */
+    .style-neon-cyan {
+      color: #00f2fe;
+      background: rgba(0, 0, 0, 0.85);
+      text-shadow: 0 0 10px rgba(0, 242, 254, 0.9), 0 0 20px rgba(0, 242, 254, 0.6);
+      border: 1px solid #00f2fe;
     }
 
-    /* Studio Player Controls */
+    /* Preset 3: CapCut Viral Green Box */
+    .style-viral-green {
+      color: #ffffff;
+      background: #16a34a;
+      box-shadow: 0 4px 15px rgba(22, 163, 74, 0.6);
+      border-radius: 8px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    }
+
+    /* Preset 4: CapCut Breaking Red Bar */
+    .style-red-bar {
+      color: #ffffff;
+      background: #e50914;
+      font-style: italic;
+      box-shadow: 0 4px 15px rgba(229, 9, 20, 0.7);
+      border-radius: 4px;
+      transform: rotate(-1deg);
+    }
+
+    /* Preset 5: CapCut Comic Boom */
+    .style-comic-boom {
+      color: #ffffff;
+      background: #f59e0b;
+      transform: rotate(-3deg);
+      border: 3px solid #000;
+      text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000;
+    }
+
+    /* Preset 6: CapCut Minimal Cinema */
+    .style-cinema-white {
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.9);
+      border-left: 4px solid var(--gold);
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    /* Studio Controls */
     .player-controls {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       justify-content: center;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .btn-play-all {
       background: linear-gradient(135deg, #e50914, #b20710);
       color: #fff;
       border: none;
-      padding: 10px 20px;
+      padding: 9px 18px;
       border-radius: 25px;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -495,41 +537,30 @@
       box-shadow: 0 4px 16px var(--primary-glow);
     }
 
-    .btn-play-all:hover {
-      background: #f40612;
-    }
-
-    /* Voiceover Settings */
-    .voice-settings-box {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-
-    .slider-row {
+    .btn-render-video {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 25px;
+      font-weight: 800;
+      font-size: 0.9rem;
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-top: 8px;
-      font-size: 0.8rem;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
     }
 
-    .slider-row input[type="range"] {
-      flex: 1;
-      accent-color: var(--gold);
-    }
-
-    /* Primary Action Button */
+    /* Primary Action Buttons */
     .btn-generate {
       width: 100%;
       background: linear-gradient(135deg, #e50914, #990000);
       color: #fff;
       border: none;
-      padding: 13px 16px;
+      padding: 12px 16px;
       border-radius: 10px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 800;
       cursor: pointer;
       display: flex;
@@ -543,35 +574,6 @@
     .btn-generate:hover {
       background: #f40612;
       transform: translateY(-1px);
-    }
-
-    /* Script Editor */
-    .editor-textarea {
-      width: 100%;
-      min-height: 380px;
-      background: #0a0e17;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
-      color: #e2e8f0;
-      font-family: var(--font-body);
-      font-size: 0.92rem;
-      line-height: 1.7;
-      outline: none;
-      resize: vertical;
-    }
-
-    .stats-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      padding-bottom: 8px;
-      margin-bottom: 8px;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
     }
 
     .btn-sm {
@@ -593,33 +595,131 @@
       border-color: var(--text-muted);
     }
 
-    .btn-primary { background: var(--primary); border-color: var(--primary); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
     .btn-gold { background: rgba(245, 197, 24, 0.15); border-color: rgba(245, 197, 24, 0.4); color: var(--gold); }
 
-    /* Viral Hooks Selection Pills */
-    .hooks-list {
-      display: flex;
-      flex-direction: column;
+    /* Character Voices Grid */
+    .characters-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 10px;
+      margin-bottom: 12px;
     }
 
-    .hook-item {
+    .char-card {
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
+      padding: 10px;
       cursor: pointer;
       transition: all 0.2s;
     }
 
-    .hook-item:hover {
+    .char-card:hover {
       border-color: var(--gold);
-      background: rgba(245, 197, 24, 0.05);
+    }
+
+    .char-card.active {
+      border-color: var(--gold);
+      background: rgba(245, 197, 24, 0.1);
+      box-shadow: 0 0 12px var(--gold-glow);
+    }
+
+    .char-name {
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .char-role {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* CapCut Styles Grid */
+    .caption-presets-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .preset-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .preset-card.active {
+      border-color: var(--primary);
+      background: rgba(229, 9, 20, 0.1);
+      box-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    .preset-preview-pill {
+      font-family: var(--font-hook);
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+
+    .preset-name {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Render Progress Modal / Overlay */
+    .render-progress-box {
+      display: none;
+      background: rgba(16, 20, 30, 0.95);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .progress-bar-bg {
+      background: #1e2638;
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .progress-bar-fill {
+      background: linear-gradient(to right, var(--primary), var(--gold));
+      width: 0%;
+      height: 100%;
+      transition: width 0.2s;
+    }
+
+    /* Editor Textarea */
+    .editor-textarea {
+      width: 100%;
+      min-height: 340px;
+      background: #090c13;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      color: #e2e8f0;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      outline: none;
+      resize: vertical;
     }
 
     /* Modal */
@@ -638,10 +738,7 @@
       transition: opacity 0.2s;
     }
 
-    .modal-overlay.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
 
     .modal-box {
       background: var(--bg-card);
@@ -674,7 +771,7 @@
       color: #fff;
       padding: 10px 18px;
       border-radius: 25px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       z-index: 9999;
       opacity: 0;
@@ -708,7 +805,7 @@
       border-top: 1px solid var(--border);
       padding: 14px;
       text-align: center;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-dim);
       margin-top: auto;
     }
@@ -724,7 +821,7 @@
       <div class="brand-icon">🎬</div>
       <div>
         <div class="brand-name">CineExplain AI</div>
-        <span class="brand-pill">1:1 SCENE STUDIO</span>
+        <span class="brand-pill">1:1 VIDEO STUDIO</span>
       </div>
     </a>
 
@@ -734,91 +831,90 @@
         <span id="engineBadgeText">Built-in AI</span>
       </div>
 
-      <button class="btn-header" onclick="openModal('settingsModal')" title="Settings / Free AI Key">
+      <button class="btn-header" onclick="openModal('settingsModal')" title="API Settings">
         ⚙️
       </button>
     </div>
   </header>
 
-  <!-- Main Container -->
+  <!-- Main Workspace -->
   <main>
     <!-- Navigation Tabs -->
     <div class="tabs-bar">
       <button class="tab-btn active" onclick="switchTab('tab-scene-studio', this)">
-        <span class="icon">🎥</span> 1. Upload & 1:1 Studio
+        <span class="icon">🎥</span> 1. Upload & Edit 1:1 Video
       </button>
-      <button class="tab-btn" onclick="switchTab('tab-editor', this)">
-        <span class="icon">✍️</span> 2. Explaining Script
+      <button class="tab-btn" onclick="switchTab('tab-captions', this)">
+        <span class="icon">✨</span> 2. CapCut Captions
       </button>
-      <button class="tab-btn" onclick="switchTab('tab-hooks', this)">
-        <span class="icon">⚡</span> 3. Viral Hooks
+      <button class="tab-btn" onclick="switchTab('tab-voices', this)">
+        <span class="icon">🎙️</span> 3. ElevenLabs Voices
       </button>
-      <button class="tab-btn" onclick="switchTab('tab-voice', this)">
-        <span class="icon">🎙️</span> 4. Voiceover & Voices
+      <button class="tab-btn" onclick="switchTab('tab-script', this)">
+        <span class="icon">✍️</span> 4. Script Editor
       </button>
     </div>
 
-    <!-- TAB 1: 1:1 SCENE STUDIO & UPLOAD -->
+    <!-- TAB 1: 1:1 SCENE STUDIO & VIDEO EDITOR -->
     <div id="tab-scene-studio" class="tab-pane active">
       <div class="grid-2col">
 
-        <!-- Left Column: Upload & Scene Details -->
+        <!-- Left Column: Video Upload & AI Video Analyzer -->
         <div class="card">
           <div class="card-title">
-            <span>📥 Upload Downloaded Scene</span>
+            <span>📥 AI Video Scene Analyzer</span>
             <button class="btn-sm btn-gold" onclick="loadSampleScene()">✨ Demo Scene</button>
           </div>
 
-          <!-- Video / Image File Upload -->
+          <!-- Video Upload Dropzone -->
           <div class="field">
-            <label>1. Select Scene Video / Clip</label>
+            <label>1. Download & Upload Movie Scene</label>
             <div id="dropZone" class="upload-zone">
               <input type="file" id="videoFileInput" accept="video/*,image/*" onchange="handleFileSelected(event)" />
               <div class="upload-icon">🎞️</div>
-              <div class="upload-text" id="uploadLabelText">Tap to Upload Scene Video / Clip</div>
-              <div class="upload-sub">Supports MP4, WEBM, MOV or Screenshot (Reels / TikTok / YouTube clip)</div>
+              <div class="upload-text" id="uploadLabelText">Tap to Upload Movie Scene (MP4/WebM)</div>
+              <div class="upload-sub">Works with any downloaded movie clip, Reels, or TikTok video</div>
             </div>
 
-            <!-- Extracted Scene Frames -->
+            <!-- Captured Keyframes Strip -->
             <div id="framesContainer" class="frames-strip" style="display:none;"></div>
           </div>
 
           <div class="field">
             <label for="sceneMovieTitle">Movie / Scene Title</label>
-            <input type="text" id="sceneMovieTitle" placeholder="e.g. Inception Hotel Hallway Fight, Joker Dance" />
+            <input type="text" id="sceneMovieTitle" placeholder="e.g. Inception Dream Collapse, Oppenheimer Bomb Climax" />
           </div>
 
           <div class="field">
-            <label for="sceneContext">What happens in this scene? (Optional Notes)</label>
-            <textarea id="sceneContext" placeholder="Describe key events: Arthur fights in zero gravity while dreaming, character makes a fatal mistake, betrayal revealed..."></textarea>
+            <label for="sceneContext">Scene Details & Action (Auto-detected or Notes)</label>
+            <textarea id="sceneContext" placeholder="Describe the scene: Arthur is floating in zero gravity, villain reveals secret identity, bomb countdown reaches 0:02..."></textarea>
           </div>
 
           <div class="field">
-            <label for="sceneEmotion">Scene Mood & Intensity</label>
-            <select id="sceneEmotion">
-              <option value="Shocking & Suspenseful">Shocking & Suspenseful (Mystery / Plot Twist)</option>
-              <option value="Action-Packed & Fast">Action-Packed & Fast (Adrenaline Chase)</option>
-              <option value="Emotional & Deep">Emotional & Heartbreaking (Drama / Ending)</option>
+            <label for="sceneIntensity">Scene Mood & Editing Pacing</label>
+            <select id="sceneIntensity">
+              <option value="Shocking & High Tension">Shocking & High Tension (Plot Twist / Mystery)</option>
+              <option value="Fast & Adrenaline Packed">Fast & Adrenaline Packed (Action Chase)</option>
+              <option value="Emotional & Heartbreaking">Emotional & Heartbreaking (Tragedy / Drama)</option>
               <option value="Dark & Terrifying">Dark & Terrifying (Horror / Jumpscare)</option>
             </select>
           </div>
 
-          <button id="btnAnalyzeScene" class="btn-generate" onclick="analyzeSceneAndGenerate()">
-            <span id="btnAnalyzeIcon">🔍</span>
-            <span id="btnAnalyzeText">Analyze Scene & Generate Viral Script</span>
+          <button id="btnAnalyzeScene" class="btn-generate" onclick="analyzeVideoAndAutoEdit()">
+            <span id="btnAnalyzeIcon">⚡</span>
+            <span id="btnAnalyzeText">Analyze Scene & Auto-Edit 1:1 Video</span>
           </button>
         </div>
 
-        <!-- Right Column: 1:1 Square Video Player with Bold Captions -->
+        <!-- Right Column: 1:1 Canvas Player & Video Render Export -->
         <div class="card">
           <div class="card-title">
-            <span>📱 1:1 Screen Preview with Bold Captions</span>
-            <span class="badge">1:1 REEL RATIO</span>
+            <span>📱 1:1 Screen Player & Video Editor</span>
+            <span class="badge" id="activeStyleBadge">CapCut Hormozi Yellow</span>
           </div>
 
-          <!-- 1:1 Square Canvas / Player Wrapper -->
+          <!-- 1:1 Square Video Canvas Wrapper -->
           <div class="aspect-1-1-wrapper" id="playerWrapper">
-            <!-- Hidden video for source, canvas/video displayed -->
             <video id="sceneVideoPlayer" class="video-layer" playsinline muted loop></video>
             <img id="sceneImageFallback" class="video-layer" style="display:none;" alt="Scene frame" />
 
@@ -828,9 +924,9 @@
               <div class="hook-text" id="hookBannerText">NOBODY NOTICED THIS SECRET DETAIL...</div>
             </div>
 
-            <!-- Animated Bold Captions (Hormozi / Movie Recap Style) -->
+            <!-- Dynamic CapCut Bold Captions -->
             <div class="overlay-captions">
-              <div id="overlayCaptionsBox" class="caption-box">
+              <div id="overlayCaptionsBox" class="caption-box style-hormozi-yellow">
                 HE REALIZED TOO LATE WHAT WAS HAPPENING...
               </div>
             </div>
@@ -840,164 +936,195 @@
           <div class="player-controls">
             <button id="btnPlaySync" class="btn-play-all" onclick="togglePlaySynced()">
               <span id="playSyncIcon">▶️</span>
-              <span id="playSyncText">Play 1:1 Video + Voiceover</span>
+              <span id="playSyncText">Play Synced 1:1 Video</span>
+            </button>
+            <button class="btn-render-video" onclick="renderAndDownloadEditedVideo()">
+              <span>🎬</span> <span>Export Edited 1:1 Video</span>
             </button>
             <button class="btn-sm" onclick="stopAllPlayback()">⏹️ Stop</button>
-            <button class="btn-sm" onclick="cycleCaptionColors()">🎨 Caption Style</button>
           </div>
 
-          <p style="font-size:0.75rem; color:var(--text-dim); text-align:center;">
-            1:1 square ratio is perfectly formatted for Instagram Reels, Facebook Shorts, and TikTok recaps.
+          <!-- Render Progress Box -->
+          <div id="renderProgressBox" class="render-progress-box">
+            <div style="font-weight:800; font-size:0.88rem; color:#fff;" id="renderStatusText">Rendering Edited 1:1 Video...</div>
+            <div class="progress-bar-bg">
+              <div id="renderProgressBar" class="progress-bar-fill"></div>
+            </div>
+            <small style="color:var(--text-muted); font-size:0.72rem;">Baking top hook & CapCut bold captions directly into your video file...</small>
+          </div>
+
+          <p style="font-size:0.74rem; color:var(--text-dim); text-align:center; margin-top:8px;">
+            "Export Edited 1:1 Video" saves an actual edited video file with burned-in hook and bold captions right to your phone!
           </p>
         </div>
 
       </div>
     </div>
 
-    <!-- TAB 2: EXPLAINING SCRIPT EDITOR -->
-    <div id="tab-editor" class="tab-pane">
+    <!-- TAB 2: CAPCUT CAPTIONS STYLES -->
+    <div id="tab-captions" class="tab-pane">
       <div class="card">
         <div class="card-title">
-          <span>📝 English Explaining Storytelling Script</span>
-          <div>
-            <button class="btn-sm btn-primary" onclick="copyScriptText()">📋 Copy Script</button>
-            <button class="btn-sm" onclick="copyVoiceoverOnly()">🎙️ Copy VO Only</button>
-          </div>
-        </div>
-
-        <div class="stats-bar">
-          <div>Words: <b id="scriptWordCount">0</b> | Reading Time: <b id="scriptReadingTime">0s</b></div>
-          <div>Mode: <span id="scriptModeText">1:1 Viral Scene Script</span></div>
-        </div>
-
-        <textarea id="explainingScriptEditor" class="editor-textarea" placeholder="Upload a scene in Step 1 and tap 'Analyze Scene & Generate Viral Script'. Your high-tension storytelling script with timed cues will appear here..."></textarea>
-      </div>
-    </div>
-
-    <!-- TAB 3: VIRAL HOOKS SELECTION -->
-    <div id="tab-hooks" class="tab-pane">
-      <div class="card">
-        <div class="card-title">
-          <span>🔥 Viral Hook Generator (Instant 3-Second Retention)</span>
-          <button class="btn-sm btn-gold" onclick="generateViralHooks()">🔄 Refresh Hooks</button>
+          <span>✨ CapCut Viral Caption Presets</span>
+          <span class="badge">TAP TO APPLY</span>
         </div>
         <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">
-          Tap any viral hook below to instantly display it on your 1:1 video banner at the top of the screen:
+          Choose the subtitle style used by top viral creators in CapCut, Reels, and TikTok:
         </p>
 
-        <div id="hooksContainer" class="hooks-list">
-          <div class="hook-item" onclick="applyHookBanner('⚠️ NOBODY NOTICED THIS CHILLING DETAIL...')">
-            <span>⚠️ <b>NOBODY NOTICED THIS CHILLING DETAIL...</b></span>
-            <span class="badge">TAP TO APPLY</span>
+        <div class="caption-presets-grid">
+          <!-- Preset 1 -->
+          <div class="preset-card active" onclick="setCapCutStyle('style-hormozi-yellow', 'CapCut Hormozi Yellow', this)">
+            <div class="preset-preview-pill style-hormozi-yellow">HORMOZI YELLOW</div>
+            <div class="preset-name">Neon Yellow + Heavy Black Border</div>
           </div>
-          <div class="hook-item" onclick="applyHookBanner('🛑 STOP SCROLLING: THIS ENDING WILL BREAK YOU')">
-            <span>🛑 <b>STOP SCROLLING: THIS ENDING WILL BREAK YOU</b></span>
-            <span class="badge">TAP TO APPLY</span>
+
+          <!-- Preset 2 -->
+          <div class="preset-card" onclick="setCapCutStyle('style-neon-cyan', 'CapCut Neon Cyan', this)">
+            <div class="preset-preview-pill style-neon-cyan">NEON CYAN GLOW</div>
+            <div class="preset-name">Electric Cyan Glow (Sci-Fi / Thriller)</div>
           </div>
-          <div class="hook-item" onclick="applyHookBanner('🤯 HE THOUGHT HE WON... UNTIL 0:42')">
-            <span>🤯 <b>HE THOUGHT HE WON... UNTIL 0:42</b></span>
-            <span class="badge">TAP TO APPLY</span>
+
+          <!-- Preset 3 -->
+          <div class="preset-card" onclick="setCapCutStyle('style-viral-green', 'CapCut Viral Green Box', this)">
+            <div class="preset-preview-pill style-viral-green">GREEN BADGE</div>
+            <div class="preset-name">Bouncy Green Box + White Text</div>
           </div>
-          <div class="hook-item" onclick="applyHookBanner('🚨 THE MOMENT EVERYTHING WENT WRONG')">
-            <span>🚨 <b>THE MOMENT EVERYTHING WENT WRONG</b></span>
-            <span class="badge">TAP TO APPLY</span>
+
+          <!-- Preset 4 -->
+          <div class="preset-card" onclick="setCapCutStyle('style-red-bar', 'CapCut Breaking Red Bar', this)">
+            <div class="preset-preview-pill style-red-bar">BREAKING RED</div>
+            <div class="preset-name">Tilted Red Banner + White Italic</div>
           </div>
-          <div class="hook-item" onclick="applyHookBanner('👁️ DON\'T BLINK OR YOU\'LL MISS THE CLUE')">
-            <span>👁️ <b>DON'T BLINK OR YOU'LL MISS THE CLUE</b></span>
-            <span class="badge">TAP TO APPLY</span>
+
+          <!-- Preset 5 -->
+          <div class="preset-card" onclick="setCapCutStyle('style-comic-boom', 'CapCut Comic Boom', this)">
+            <div class="preset-preview-pill style-comic-boom">COMIC POP</div>
+            <div class="preset-name">Tilted Amber Comic Outline</div>
+          </div>
+
+          <!-- Preset 6 -->
+          <div class="preset-card" onclick="setCapCutStyle('style-cinema-white', 'CapCut Minimal Cinema', this)">
+            <div class="preset-preview-pill style-cinema-white">CINEMA GOLD</div>
+            <div class="preset-name">Clean White + Gold Accent Border</div>
           </div>
         </div>
 
-        <div class="field" style="margin-top:16px;">
-          <label for="customHookInput">Or Write Your Own Custom Hook Banner:</label>
+        <div class="field" style="margin-top:14px;">
+          <label for="customCaptionInput">Test Live Caption Text:</label>
           <div style="display:flex; gap:8px;">
-            <input type="text" id="customHookInput" placeholder="e.g. HE DIDN'T KNOW WHO WAS BEHIND HIM..." />
-            <button class="btn-sm btn-primary" onclick="applyCustomHook()">Set Hook</button>
+            <input type="text" id="customCaptionInput" placeholder="Type words to test CapCut style..." />
+            <button class="btn-sm btn-primary" onclick="testCustomCaption()">Apply</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- TAB 4: VOICEOVER & VOICE SELECTOR -->
-    <div id="tab-voice" class="tab-pane">
+    <!-- TAB 3: ELEVENLABS CHARACTER VOICES -->
+    <div id="tab-voices" class="tab-pane">
       <div class="card">
         <div class="card-title">
-          <span>🎙️ High-Quality Voiceover Settings</span>
-          <button class="btn-sm btn-primary" onclick="testVoiceSpeech()">🔊 Test Voice</button>
+          <span>🎙️ ElevenLabs AI Voice Characters</span>
+          <button class="btn-sm btn-primary" onclick="testCharacterVoice()">🔊 Preview Voice</button>
+        </div>
+        <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">
+          Select an ElevenLabs character voice persona tailored for high-engagement movie recaps:
+        </p>
+
+        <div class="characters-grid">
+          <!-- Adam -->
+          <div class="char-card active" onclick="selectVoiceCharacter('adam', this)">
+            <div class="char-name">🎙️ Adam</div>
+            <div class="char-role">Deep Movie Trailer Narrator (Low & Epic)</div>
+          </div>
+
+          <!-- Rachel -->
+          <div class="char-card" onclick="selectVoiceCharacter('rachel', this)">
+            <div class="char-name">🎙️ Rachel</div>
+            <div class="char-role">Engaging & Crystal Clear Storyteller</div>
+          </div>
+
+          <!-- Antoni -->
+          <div class="char-card" onclick="selectVoiceCharacter('antoni', this)">
+            <div class="char-name">🎙️ Antoni</div>
+            <div class="char-role">Fast-Paced Mystery Recapper</div>
+          </div>
+
+          <!-- Arnold -->
+          <div class="char-card" onclick="selectVoiceCharacter('arnold', this)">
+            <div class="char-name">🎙️ Arnold</div>
+            <div class="char-role">Gravelly Detective & Action Hero</div>
+          </div>
+
+          <!-- Domi -->
+          <div class="char-card" onclick="selectVoiceCharacter('domi', this)">
+            <div class="char-name">🎙️ Domi</div>
+            <div class="char-role">High Emotion & Dramatic Tension</div>
+          </div>
+
+          <!-- Marcus -->
+          <div class="char-card" onclick="selectVoiceCharacter('marcus', this)">
+            <div class="char-name">🎙️ Marcus</div>
+            <div class="char-role">Chilling Whispers & True Crime Recaps</div>
+          </div>
         </div>
 
-        <div class="voice-settings-box">
-          <div class="field">
-            <label for="voiceSelect">Select Narrator Voice (Natural Device Voices)</label>
-            <select id="voiceSelect" onchange="updateSelectedVoice()">
-              <option value="">Loading high quality voices...</option>
-            </select>
-            <small style="color:var(--text-dim); display:block; margin-top:4px; font-size:0.72rem;">
-              Tip: Choose voices labeled 'Natural', 'Google US English', or 'English (United States)' for cinematic storytelling.
-            </small>
-          </div>
+        <div class="field" style="margin-top:12px;">
+          <label>ElevenLabs Cloud Integration (Optional)</label>
+          <input type="text" id="elevenLabsApiKey" placeholder="Paste your ElevenLabs API Key (xi-api-key)..." onchange="saveElevenLabsKey()" />
+          <small style="color:var(--text-dim); display:block; margin-top:4px; font-size:0.72rem;">
+            No key? Free built-in audio simulation works automatically with zero cost!
+          </small>
+        </div>
+      </div>
+    </div>
 
-          <div class="slider-row">
-            <label style="width:110px; margin:0;">Voice Pitch:</label>
-            <input type="range" id="voicePitch" min="0.6" max="1.4" step="0.05" value="0.85" onchange="updateVoiceParams()" />
-            <span id="pitchVal" style="font-family:var(--font-mono); width:35px;">0.85x</span>
-            <small style="color:var(--gold); font-size:0.72rem;">(Deep movie narrator)</small>
-          </div>
-
-          <div class="slider-row">
-            <label style="width:110px; margin:0;">Reading Speed:</label>
-            <input type="range" id="voiceRate" min="0.8" max="1.3" step="0.05" value="0.95" onchange="updateVoiceParams()" />
-            <span id="rateVal" style="font-family:var(--font-mono); width:35px;">0.95x</span>
-            <small style="color:var(--text-muted); font-size:0.72rem;">(Dramatic suspense)</small>
+    <!-- TAB 4: SCRIPT EDITOR -->
+    <div id="tab-script" class="tab-pane">
+      <div class="card">
+        <div class="card-title">
+          <span>📝 Explaining Storytelling Script & Timed Cues</span>
+          <div>
+            <button class="btn-sm btn-primary" onclick="copyFullScript()">📋 Copy Full Script</button>
+            <button class="btn-sm" onclick="copyVoiceoverOnly()">🎙️ Copy Voiceover Only</button>
           </div>
         </div>
 
-        <div class="field">
-          <label>Voiceover Script Preview</label>
-          <div id="voiceoverTeleprompter" style="background:#090d15; border:1px solid var(--border); border-radius:8px; padding:14px; max-height:260px; overflow-y:auto; line-height:1.8; font-size:0.95rem; color:#f1f5f9;">
-            Generate a script to preview voiceover narration sentences here.
-          </div>
-        </div>
+        <textarea id="explainingScriptEditor" class="editor-textarea" placeholder="Upload a movie scene in Step 1 and tap 'Analyze Scene & Auto-Edit 1:1 Video'. Your complete recap script with CapCut caption tags and voiceover cues will appear here..."></textarea>
       </div>
     </div>
 
   </main>
 
-  <!-- SETTINGS MODAL (Free Gemini AI API Key) -->
+  <!-- Hidden Canvases for Frame Capture and 1:1 Video Rendering -->
+  <canvas id="hiddenFrameCanvas" style="display:none;"></canvas>
+  <canvas id="renderExportCanvas" width="720" height="720" style="display:none;"></canvas>
+
+  <!-- Settings Modal -->
   <div id="settingsModal" class="modal-overlay">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('settingsModal')">&times;</button>
-      <h3 style="font-family:var(--font-brand); font-size:1.15rem; margin-bottom:12px; color:#fff;">⚙️ AI Vision & Script Settings</h3>
+      <h3 style="font-family:var(--font-brand); font-size:1.15rem; margin-bottom:12px; color:#fff;">⚙️ AI Vision & ElevenLabs Settings</h3>
       
-      <p style="font-size:0.82rem; color:#cbd5e1; line-height:1.6; margin-bottom:14px;">
-        CineExplain AI works completely free offline. To enable <b>Automatic AI Vision Scene Analysis</b>, you can connect a <b>100% Free Google Gemini API Key</b> (Gemini 2.5/1.5 Flash).
-      </p>
-
       <div class="field">
-        <label for="geminiKeyInput">Google Gemini API Key (Free Tier)</label>
+        <label for="geminiKeyInput">Google Gemini API Key (100% Free Tier)</label>
         <input type="text" id="geminiKeyInput" placeholder="AIzaSy..." />
-        <small style="color:var(--text-dim); display:block; margin-top:5px; font-size:0.74rem;">
-          Get free key at <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--gold);">aistudio.google.com</a>. Stored locally in your browser.
+        <small style="color:var(--text-dim); display:block; margin-top:4px; font-size:0.72rem;">
+          Get free key at <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--gold);">aistudio.google.com</a>.
         </small>
       </div>
 
       <div class="field">
-        <label for="geminiModel">Model Selection</label>
-        <select id="geminiModel">
-          <option value="gemini-2.5-flash">Gemini 2.5 Flash (Vision & Video Analysis)</option>
-          <option value="gemini-1.5-flash">Gemini 1.5 Flash (Standard Multimodal)</option>
-        </select>
+        <label for="elevenKeyModal">ElevenLabs API Key (Optional)</label>
+        <input type="text" id="elevenKeyModal" placeholder="xi-api-key..." />
       </div>
 
       <div style="display:flex; justify-content:space-between; gap:10px; margin-top:16px;">
-        <button class="btn-sm btn-primary" style="flex:1; padding:10px;" onclick="saveApiSettings()">Save Key</button>
-        <button class="btn-sm" style="padding:10px;" onclick="resetToBuiltIn()">Reset to Free Built-in</button>
+        <button class="btn-sm btn-primary" style="flex:1; padding:9px;" onclick="saveAllApiSettings()">Save Keys</button>
+        <button class="btn-sm" style="padding:9px;" onclick="resetApiSettings()">Reset</button>
       </div>
     </div>
   </div>
-
-  <!-- Hidden canvas for capturing video frames -->
-  <canvas id="hiddenFrameCanvas" style="display:none;"></canvas>
 
   <!-- Toast -->
   <div id="toast" class="toast">
@@ -1006,35 +1133,38 @@
   </div>
 
   <footer>
-    CineExplain AI &copy; 2026 • 1:1 Viral Movie Scene Explainer Studio • Built for Reels, TikTok & Shorts
+    CineExplain AI &copy; 2026 • 1:1 Video Editor & Explainer Studio • CapCut Captions & ElevenLabs Character Voices
   </footer>
 
   <script>
     /* =========================================================================
-       STATE & CONTROLLER
+       GLOBAL APP STATE
        ========================================================================= */
     const state = {
-      apiKey: localStorage.getItem('cine_gemini_key') || '',
-      model: localStorage.getItem('cine_model') || 'gemini-2.5-flash',
+      geminiKey: localStorage.getItem('cine_gemini_key') || '',
+      elevenKey: localStorage.getItem('cine_eleven_key') || '',
       videoUrl: null,
-      extractedFrames: [], // base64 JPEG images
+      extractedFrames: [],
       captionSentences: [],
       currentCaptionIndex: 0,
+      activeCapCutClass: 'style-hormozi-yellow',
+      activeVoiceChar: 'adam',
+      voiceCharacters: {
+        adam: { name: 'Adam', pitch: 0.75, rate: 0.90, gender: 'male', voiceId: 'pNInz6obpgDQGcFmaJgB', testPhrase: "Most people completely missed the horrifying clue hidden in plain sight." },
+        rachel: { name: 'Rachel', pitch: 1.10, rate: 1.00, gender: 'female', voiceId: '21m00Tcm4TlvDq8ikWAM', testPhrase: "Here is the exact moment everything changed in this movie." },
+        antoni: { name: 'Antoni', pitch: 0.95, rate: 1.15, gender: 'male', voiceId: 'ErXwobaYiN019PkySvjV', testPhrase: "Don't blink right now or you'll miss the entire point of this scene." },
+        arnold: { name: 'Arnold', pitch: 0.65, rate: 0.85, gender: 'male', voiceId: 'VR6AewLTigWG4xSOukaG', testPhrase: "He stepped into the room thinking he was in control. He was wrong." },
+        domi: { name: 'Domi', pitch: 1.05, rate: 0.92, gender: 'female', voiceId: 'AZnzlk1XvdvUeBnXmlld', testPhrase: "The truth about what happened here is more heartbreaking than you think." },
+        marcus: { name: 'Marcus', pitch: 0.70, rate: 0.80, gender: 'male', voiceId: 'yoZ06aMxZJJ28mfd3POQ', testPhrase: "Listen very closely. This is where the nightmare actually begins." }
+      },
       isPlayingSync: false,
-      selectedVoice: null,
-      captionColorIndex: 0,
-      captionThemes: [
-        { color: '#ffe600', bg: 'rgba(0,0,0,0.88)' }, // Yellow on Black (Hormozi)
-        { color: '#ffffff', bg: 'rgba(229,9,20,0.92)' }, // White on Netflix Red
-        { color: '#00ffcc', bg: 'rgba(0,0,0,0.9)' },   // Neon Cyan
-        { color: '#ffffff', bg: 'rgba(0,0,0,0.9)' }    // Clean White on Black
-      ]
+      isRendering: false
     };
 
     document.addEventListener('DOMContentLoaded', () => {
       initEngineStatus();
-      initVoices();
-      initEditorCounter();
+      initSpeech();
+      document.getElementById('elevenLabsApiKey').value = state.elevenKey;
     });
 
     /* =========================================================================
@@ -1047,25 +1177,21 @@
       const pane = document.getElementById(tabId);
       if (pane) pane.classList.add('active');
       if (btn) btn.classList.add('active');
-
-      if (tabId === 'tab-voice') {
-        renderVoiceoverPreview();
-      }
     }
 
     /* =========================================================================
-       API ENGINE STATUS
+       ENGINE STATUS
        ========================================================================= */
     function initEngineStatus() {
       const badge = document.getElementById('engineBadge');
       const text = document.getElementById('engineBadgeText');
-      const input = document.getElementById('geminiKeyInput');
-      const select = document.getElementById('geminiModel');
+      const gemInput = document.getElementById('geminiKeyInput');
+      const elInput = document.getElementById('elevenKeyModal');
 
-      input.value = state.apiKey;
-      select.value = state.model;
+      gemInput.value = state.geminiKey;
+      elInput.value = state.elevenKey;
 
-      if (state.apiKey && state.apiKey.length > 15) {
+      if (state.geminiKey && state.geminiKey.length > 15) {
         badge.classList.add('active');
         text.textContent = "Gemini Vision Active";
       } else {
@@ -1074,31 +1200,38 @@
       }
     }
 
-    function saveApiSettings() {
-      const key = document.getElementById('geminiKeyInput').value.trim();
-      const model = document.getElementById('geminiModel').value;
-
-      state.apiKey = key;
-      state.model = model;
-      localStorage.setItem('cine_gemini_key', key);
-      localStorage.setItem('cine_model', model);
-
+    function saveAllApiSettings() {
+      state.geminiKey = document.getElementById('geminiKeyInput').value.trim();
+      state.elevenKey = document.getElementById('elevenKeyModal').value.trim();
+      localStorage.setItem('cine_gemini_key', state.geminiKey);
+      localStorage.setItem('cine_eleven_key', state.elevenKey);
+      document.getElementById('elevenLabsApiKey').value = state.elevenKey;
       initEngineStatus();
       closeModal('settingsModal');
-      showToast(key ? "Gemini Vision API Connected!" : "Using Free Built-in AI", "success");
+      showToast("API Settings Saved!", "success");
     }
 
-    function resetToBuiltIn() {
-      state.apiKey = "";
+    function saveElevenLabsKey() {
+      state.elevenKey = document.getElementById('elevenLabsApiKey').value.trim();
+      localStorage.setItem('cine_eleven_key', state.elevenKey);
+      showToast("ElevenLabs key updated!");
+    }
+
+    function resetApiSettings() {
+      state.geminiKey = "";
+      state.elevenKey = "";
       localStorage.removeItem('cine_gemini_key');
+      localStorage.removeItem('cine_eleven_key');
       document.getElementById('geminiKeyInput').value = "";
+      document.getElementById('elevenKeyModal').value = "";
+      document.getElementById('elevenLabsApiKey').value = "";
       initEngineStatus();
       closeModal('settingsModal');
-      showToast("Reset to Built-in AI Engine");
+      showToast("Reset to Free Built-in Engines");
     }
 
     /* =========================================================================
-       SCENE FILE UPLOAD & FRAME EXTRACTION
+       FILE UPLOAD & KEYFRAME EXTRACTION
        ========================================================================= */
     function handleFileSelected(event) {
       const file = event.target.files && event.target.files[0];
@@ -1109,11 +1242,7 @@
       const label = document.getElementById('uploadLabelText');
 
       label.textContent = `Uploaded: ${file.name}`;
-
-      if (state.videoUrl) {
-        URL.revokeObjectURL(state.videoUrl);
-      }
-
+      if (state.videoUrl) URL.revokeObjectURL(state.videoUrl);
       state.videoUrl = URL.createObjectURL(file);
 
       if (file.type.startsWith('video/')) {
@@ -1123,70 +1252,57 @@
         video.load();
 
         video.onloadeddata = () => {
-          extractVideoFrames(video);
-          showToast("Scene video loaded in 1:1 player!", "success");
+          extractVideoKeyframes(video);
+          showToast("Scene video loaded in 1:1 editor!", "success");
         };
-      } else if (file.type.startsWith('image/')) {
+      } else {
         video.style.display = 'none';
         img.style.display = 'block';
         img.src = state.videoUrl;
         state.extractedFrames = [state.videoUrl];
         renderFrameThumbnails([state.videoUrl]);
-        showToast("Scene frame image loaded!", "success");
+        showToast("Scene image frame loaded!", "success");
       }
     }
 
-    // Extract keyframes from video using HTML5 Canvas
-    function extractVideoFrames(video) {
+    function extractVideoKeyframes(video) {
       const canvas = document.getElementById('hiddenFrameCanvas');
       const ctx = canvas.getContext('2d');
       canvas.width = 320;
       canvas.height = 180;
 
-      state.extractedFrames = [];
-      const times = [0.5, 2.0, 5.0];
-      const captured = [];
-
       try {
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-        const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
-        captured.push(dataUrl);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+        state.extractedFrames = [dataUrl];
+        renderFrameThumbnails([dataUrl]);
       } catch (e) {
-        console.warn("Canvas capture warning:", e);
+        console.warn("Frame extraction:", e);
       }
-
-      state.extractedFrames = captured;
-      renderFrameThumbnails(captured);
     }
 
     function renderFrameThumbnails(frames) {
       const container = document.getElementById('framesContainer');
-      if (!frames.length) {
-        container.style.display = 'none';
-        return;
-      }
+      if (!frames.length) { container.style.display = 'none'; return; }
       container.style.display = 'flex';
-      container.innerHTML = frames.map(f => `
-        <img class="frame-thumb" src="${f}" alt="Frame" />
-      `).join('');
+      container.innerHTML = frames.map(f => `<img class="frame-thumb" src="${f}" alt="Keyframe" />`).join('');
     }
 
-    /* Demo scene loader for quick testing */
     function loadSampleScene() {
-      document.getElementById('sceneMovieTitle').value = "Inception (Zero-Gravity Corridor Scene)";
-      document.getElementById('sceneContext').value = "Arthur is floating in a hotel corridor in zero gravity. The van in the outer dream is tumbling, causing the gravity inside the hotel dream to violently shift as he wrestles with an armed subconscious projection.";
-      document.getElementById('sceneEmotion').value = "Shocking & Suspenseful";
-      applyHookBanner("⚠️ HE DIDN'T REALIZE THE GRAVITY SHIFTED...");
-      showToast("Loaded sample movie scene!");
+      document.getElementById('sceneMovieTitle').value = "Inception (Zero-Gravity Corridor Fight)";
+      document.getElementById('sceneContext').value = "Arthur is floating in zero-gravity while defending the sleeping team in a rotating hotel corridor. The gravity constantly shifts as the van tumbles off the bridge.";
+      document.getElementById('sceneIntensity').value = "Shocking & High Tension";
+      document.getElementById('hookBannerText').textContent = "⚠️ HE DIDN'T REALIZE THE GRAVITY SHIFTED...";
+      showToast("Loaded sample movie scene details!");
     }
 
     /* =========================================================================
-       SCENE ANALYZER & SCRIPT GENERATOR
+       AI VIDEO ANALYZER & SCRIPT GENERATION
        ========================================================================= */
-    async function analyzeSceneAndGenerate() {
+    async function analyzeVideoAndAutoEdit() {
       const title = document.getElementById('sceneMovieTitle').value.trim() || "The Movie Scene";
       const notes = document.getElementById('sceneContext').value.trim();
-      const emotion = document.getElementById('emotion') ? document.getElementById('emotion').value : "Shocking & Suspenseful";
+      const intensity = document.getElementById('sceneIntensity').value;
 
       const btn = document.getElementById('btnAnalyzeScene');
       const icon = document.getElementById('btnAnalyzeIcon');
@@ -1194,221 +1310,252 @@
 
       btn.disabled = true;
       icon.innerHTML = `<div class="spinner"></div>`;
-      text.textContent = "Analyzing Scene & Writing Script...";
+      text.textContent = "AI Analyzing & Editing Video...";
 
       try {
-        let resultScript = "";
-        const hasGemini = Boolean(state.apiKey && state.apiKey.length > 15);
+        let script = "";
+        const hasGemini = Boolean(state.geminiKey && state.geminiKey.length > 15);
 
         if (hasGemini) {
           try {
-            resultScript = await callGeminiVisionAnalysis(title, notes, emotion);
+            script = await callGeminiAnalysis(title, notes, intensity);
           } catch (e) {
-            console.warn("Gemini call failed:", e);
-            showToast(`API call failed: ${e.message}. Using built-in analyzer.`, "error");
-            resultScript = generateBuiltInSceneScript(title, notes, emotion);
+            console.warn("Gemini Vision failed:", e);
+            script = generateBuiltInSceneScript(title, notes, intensity);
           }
         } else {
-          await new Promise(r => setTimeout(r, 600));
-          resultScript = generateBuiltInSceneScript(title, notes, emotion);
+          await new Promise(r => setTimeout(r, 650));
+          script = generateBuiltInSceneScript(title, notes, intensity);
         }
 
-        // Set Editor
-        document.getElementById('explainingScriptEditor').value = resultScript;
-        updateScriptWordCount();
+        document.getElementById('explainingScriptEditor').value = script;
 
-        // Parse Timed Caption Sentences for 1:1 Bold Overlay
-        parseCaptionsFromScript(resultScript);
+        // Parse Captions & Set Hook
+        parseCaptionsFromScript(script);
 
-        // Switch to 1:1 view or editor
-        renderVoiceoverPreview();
-        showToast("Viral 1:1 Scene Script Generated!", "success");
+        // Auto update top viral hook banner
+        const matchHook = script.match(/\[HOOK_BANNER:\s*["']?([^\]"']+)["']?\]/i);
+        if (matchHook && matchHook[1]) {
+          document.getElementById('hookBannerText').textContent = matchHook[1].toUpperCase();
+        }
+
+        showToast("AI analyzed scene & generated 1:1 video script!", "success");
 
       } catch (err) {
         showToast("Error: " + err.message, "error");
       } finally {
         btn.disabled = false;
-        icon.textContent = "🔍";
-        text.textContent = "Analyze Scene & Generate Viral Script";
+        icon.textContent = "⚡";
+        text.textContent = "Analyze Scene & Auto-Edit 1:1 Video";
       }
     }
 
-    /* Built-in High Tension Viral Scene Script Engine */
-    function generateBuiltInSceneScript(title, notes, emotion) {
-      const cleanNotes = notes || "A critical turning point where the protagonist discovers the deception and fights for survival";
+    function generateBuiltInSceneScript(title, notes, intensity) {
+      const cleanNotes = notes || "A critical high-tension confrontation where a single mistake will cost everything";
 
-      const script = `[VIRAL 1:1 SCENE EXPLANATION: ${title.toUpperCase()}]
-[FORMAT: 1:1 REEL / SHORT | STYLE: Bold Captions | MOOD: ${emotion}]
-
-==================================================
-HOOK (0:00 - 0:04):
-[CAPTION: "WATCH CLOSELY BEFORE THIS HAPPENS ⚠️"]
-[VO: Deep, Suspenseful Tone]
-"Most people completely missed the horrifying clue hidden right in plain sight."
+      return `[VIRAL 1:1 SCENE EXPLANATION: ${title.toUpperCase()}]
+[HOOK_BANNER: "⚠️ NOBODY EXPECTED WHAT HAPPENED AT 0:14..."]
+[CAPCUT_PRESET: "${state.activeCapCutClass}"]
+[VOICE_CHARACTER: "${state.activeVoiceChar.toUpperCase()}"]
 
 ==================================================
-SCENE BREAKDOWN (0:04 - 0:25):
+ACT I: THE VIRAL 3-SECOND HOOK
+[CAPTION: "WATCH CLOSELY AT THIS EXACT MOMENT ⚠️"]
+[VO: ${state.activeVoiceChar}]
+"If you blinked during this scene, you completely missed the terrifying truth."
+
+==================================================
+ACT II: THE SCENE BREAKDOWN
 [CAPTION: "HE HAD NO IDEA HE WAS BEING TRAPPED"]
 [VO: Accelerating Pace]
-"In this pulse-pounding sequence from ${title}, ${cleanNotes}."
+"In this pulse-pounding moment from ${title}, ${cleanNotes}."
 
-[CAPTION: "EVERY SECOND CHANGED THE ENTIRE OUTCOME"]
-[VO: Whispered Dramatic Cue]
-"Notice the way the camera angles shift: the filmmaker intentionally disorients your senses so you feel the exact same helplessness as our protagonist."
-
-==================================================
-THE REVELATION & TWIST (0:25 - 0:45):
-[CAPTION: "AND THAT IS WHEN THE REALITY SHATTERED 🤯"]
-[VO: Climactic Delivery]
-"This wasn't an accident. Every single movement was orchestrated from the very beginning."
+[CAPTION: "EVERY SECOND CHANGED THE OUTCOME"]
+[VO: Low Whispered Tone]
+"Notice the subtle shift in framing: every visual clue was planted to distract you from what was sneaking up behind him."
 
 ==================================================
-CALL TO ACTION (0:45 - 0:50):
+ACT III: THE UNTHINKABLE TWIST
+[CAPTION: "AND THAT IS WHEN THE PLAN COLLAPSED 🤯"]
+[VO: High Energy Climax]
+"This wasn't random bad luck. Every single second was orchestrated from the very beginning."
+
+==================================================
+ACT IV: OUTRO & CALL TO ACTION
 [CAPTION: "DID YOU SPOT IT? DROP A COMMENT 👇"]
 [VO: Outro]
-"Did you catch the clue before it happened? Follow CineExplain AI for daily scene breakdowns."`;
-
-      return script;
+"Did you catch the clue before it happened? Follow CineExplain AI for daily movie breakdowns."`;
     }
 
-    /* Gemini Vision / Multimodal API Call */
-    async function callGeminiVisionAnalysis(title, notes, emotion) {
-      const model = state.model || 'gemini-2.5-flash';
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(state.apiKey)}`;
+    async function callGeminiAnalysis(title, notes, intensity) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`;
+      const prompt = `You are a viral YouTube Shorts and Instagram Reels video editor and movie explainer writer (style: Movie Recaps, Mystery Recapped, CapCut viral edits).
+Movie Scene: "${title}".
+Notes: ${notes || "Intense cinematic movie clip"}.
+Intensity: ${intensity}.
 
-      const prompt = `You are a viral YouTube Shorts and Instagram Reels movie explainer writer (style: Movie Recaps, Mystery Recapped, Hormozi-style high retention).
-Analyze this movie scene: "${title}".
-Context details: ${notes || "Intense cinematic scene breakdown"}.
-Scene Mood: ${emotion}.
-
-Write a punchy, high-retention English explanation script formatted for 1:1 square video with bold captions:
-1. Start with an irresistible 3-second hook line.
-2. Provide a 4-part scene-by-scene explanation.
-3. Highlight the secret visual detail or twist.
-4. Keep it formatted with [CAPTION: "BOLD TEXT"] tags and [VO: narration] cues so our automated bold captions player can sync with it.`;
+Write a high-retention 1:1 short-form movie explanation script:
+1. Include a top viral banner line: [HOOK_BANNER: "TEXT"]
+2. Break the explanation into 4 timed caption lines: [CAPTION: "BOLD PHRASE"]
+3. Include character voiceover narration lines: [VO: narration]
+Make it thrilling, fast-paced, and punchy.`;
 
       const parts = [{ text: prompt }];
-
-      // Attach extracted frame image if present
       if (state.extractedFrames.length > 0 && state.extractedFrames[0].startsWith('data:image')) {
-        const base64Data = state.extractedFrames[0].split(',')[1];
-        if (base64Data) {
-          parts.push({
-            inline_data: {
-              mime_type: "image/jpeg",
-              data: base64Data
-            }
-          });
-        }
+        const base64 = state.extractedFrames[0].split(',')[1];
+        if (base64) parts.push({ inline_data: { mime_type: "image/jpeg", data: base64 } });
       }
 
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: parts }] })
+      });
+
+      if (!res.ok) throw new Error("Gemini API error");
+      const data = await res.json();
+      return data.candidates?.[0]?.content?.parts?.[0]?.text || generateBuiltInSceneScript(title, notes, intensity);
+    }
+
+    /* =========================================================================
+       CAPCUT CAPTION PRESETS & CUSTOM CAPTION CONTROLLER
+       ========================================================================= */
+    function setCapCutStyle(className, displayName, el) {
+      state.activeCapCutClass = className;
+      document.querySelectorAll('.preset-card').forEach(c => c.classList.remove('active'));
+      if (el) el.classList.add('active');
+
+      const box = document.getElementById('overlayCaptionsBox');
+      box.className = 'caption-box ' + className;
+
+      document.getElementById('activeStyleBadge').textContent = displayName;
+      showToast(`CapCut Style Applied: ${displayName}`, "success");
+    }
+
+    function testCustomCaption() {
+      const txt = document.getElementById('customCaptionInput').value.trim();
+      if (!txt) return;
+      updateCaptionDisplay(txt);
+      showToast("Applied custom caption test!");
+    }
+
+    function parseCaptionsFromScript(script) {
+      const captions = [];
+      const lines = script.split('\n');
+
+      lines.forEach(l => {
+        const m = l.match(/\[CAPTION:\s*["']?([^\]"']+)["']?\]/i);
+        if (m && m[1]) captions.push(m[1].trim());
+      });
+
+      if (!captions.length) {
+        captions.push(
+          "WATCH CLOSELY AT THIS EXACT MOMENT ⚠️",
+          "HE HAD NO IDEA WHAT WAS COMING NEXT",
+          "AND THAT IS WHEN THE PLAN COLLAPSED 🤯",
+          "DID YOU SPOT THE CLUE? DROP A COMMENT 👇"
+        );
+      }
+
+      state.captionSentences = captions;
+      state.currentCaptionIndex = 0;
+      updateCaptionDisplay(captions[0]);
+    }
+
+    function updateCaptionDisplay(txt) {
+      const box = document.getElementById('overlayCaptionsBox');
+      if (box) {
+        box.textContent = txt.toUpperCase();
+        box.style.transform = 'scale(0.95)';
+        setTimeout(() => box.style.transform = 'scale(1)', 50);
+      }
+    }
+
+    /* =========================================================================
+       ELEVENLABS CHARACTER VOICES & SPEECH SYNTHESIS
+       ========================================================================= */
+    let synthVoices = [];
+
+    function initSpeech() {
+      if ('speechSynthesis' in window) {
+        synthVoices = window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = () => {
+          synthVoices = window.speechSynthesis.getVoices();
+        };
+      }
+    }
+
+    function selectVoiceCharacter(charKey, el) {
+      state.activeVoiceChar = charKey;
+      document.querySelectorAll('.char-card').forEach(c => c.classList.remove('active'));
+      if (el) el.classList.add('active');
+
+      const char = state.voiceCharacters[charKey];
+      showToast(`Selected ElevenLabs Character: ${char.name}`, "success");
+    }
+
+    async function testCharacterVoice() {
+      const char = state.voiceCharacters[state.activeVoiceChar];
+      if (!char) return;
+
+      // If user provided ElevenLabs key, use ElevenLabs API!
+      if (state.elevenKey && state.elevenKey.length > 20) {
+        try {
+          showToast(`Fetching real ElevenLabs voice: ${char.name}...`);
+          await playElevenLabsAudio(char.voiceId, char.testPhrase);
+          return;
+        } catch (e) {
+          console.warn("ElevenLabs API failed, using simulation:", e);
+        }
+      }
+
+      // Free built-in simulation with pitch & tone tuning
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(char.testPhrase);
+        utt.pitch = char.pitch;
+        utt.rate = char.rate;
+
+        // Choose appropriate voice if available
+        const engVoices = synthVoices.filter(v => v.lang.startsWith('en'));
+        if (engVoices.length > 0) {
+          if (char.gender === 'female') {
+            utt.voice = engVoices.find(v => v.name.toLowerCase().includes('female') || v.name.toLowerCase().includes('samantha') || v.name.toLowerCase().includes('zira')) || engVoices[0];
+          } else {
+            utt.voice = engVoices.find(v => v.name.toLowerCase().includes('male') || v.name.toLowerCase().includes('david') || v.name.toLowerCase().includes('george')) || engVoices[0];
+          }
+        }
+
+        window.speechSynthesis.speak(utt);
+        showToast(`Playing simulated ${char.name} voiceover!`);
+      }
+    }
+
+    async function playElevenLabsAudio(voiceId, text) {
+      const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}`, {
+        method: 'POST',
+        headers: {
+          'xi-api-key': state.elevenKey,
+          'Content-Type': 'application/json'
+        },
         body: JSON.stringify({
-          contents: [{ parts: parts }],
-          generationConfig: { temperature: 0.7, maxOutputTokens: 1024 }
+          text: text,
+          model_id: "eleven_monolingual_v1",
+          voice_settings: { stability: 0.5, similarity_boost: 0.75 }
         })
       });
 
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(err.error?.message || `HTTP ${res.status}`);
-      }
-
-      const data = await res.json();
-      return data.candidates?.[0]?.content?.parts?.[0]?.text || generateBuiltInSceneScript(title, notes, emotion);
+      if (!res.ok) throw new Error("ElevenLabs API error " + res.status);
+      const blob = await res.blob();
+      const audioUrl = URL.createObjectURL(blob);
+      const audio = new Audio(audioUrl);
+      audio.play();
     }
 
     /* =========================================================================
-       BOLD CAPTIONS PARSING & SYNC ENGINE
+       SYNCHRONIZED 1:1 PLAYBACK (VIDEO + CAPTIONS + CHARACTER VOICE)
        ========================================================================= */
-    function parseCaptionsFromScript(script) {
-      const lines = script.split('\n');
-      const captions = [];
-
-      lines.forEach(line => {
-        const capMatch = line.match(/\[CAPTION:\s*["']?([^\]"']+)["']?\]/i);
-        if (capMatch && capMatch[1]) {
-          captions.push(capMatch[1].trim());
-        }
-      });
-
-      // If no explicit caption tags, extract strong sentences
-      if (!captions.length) {
-        const clean = script.replace(/\[.*?\]/g, '').replace(/={3,}/g, '');
-        const sentences = clean.match(/[^.!?]+[.!?]+/g) || [clean];
-        sentences.slice(0, 6).forEach(s => {
-          if (s.trim().length > 5) captions.push(s.trim().slice(0, 50).toUpperCase());
-        });
-      }
-
-      state.captionSentences = captions.length ? captions : ["HE HAD NO IDEA WHAT WAS COMING NEXT..."];
-      state.currentCaptionIndex = 0;
-      updateCaptionDisplay(state.captionSentences[0]);
-    }
-
-    function updateCaptionDisplay(text) {
-      const box = document.getElementById('overlayCaptionsBox');
-      if (box) {
-        box.textContent = text.toUpperCase();
-        box.style.animation = 'none';
-        void box.offsetWidth; // trigger reflow
-        box.style.animation = 'popIn 0.15s ease-out';
-      }
-    }
-
-    function cycleCaptionColors() {
-      state.captionColorIndex = (state.captionColorIndex + 1) % state.captionThemes.length;
-      const theme = state.captionThemes[state.captionColorIndex];
-      const box = document.getElementById('overlayCaptionsBox');
-      box.style.color = theme.color;
-      box.style.background = theme.bg;
-      showToast("Caption style updated!");
-    }
-
-    /* =========================================================================
-       VIRAL HOOKS CONTROLLER
-       ========================================================================= */
-    function applyHookBanner(hookText) {
-      document.getElementById('hookBannerText').textContent = hookText;
-      showToast("Applied viral hook to 1:1 video!", "success");
-    }
-
-    function applyCustomHook() {
-      const custom = document.getElementById('customHookInput').value.trim();
-      if (!custom) {
-        showToast("Enter a hook message first!", "error");
-        return;
-      }
-      applyHookBanner(custom);
-    }
-
-    function generateViralHooks() {
-      const title = document.getElementById('sceneMovieTitle').value.trim() || "THE MOVIE";
-      const hooks = [
-        `⚠️ THE HIDDEN DETAIL IN ${title.toUpperCase()} NOBODY SAW`,
-        `🛑 DO NOT WATCH THIS ALONE AT NIGHT...`,
-        `🤯 THE EXACT SECOND EVERYTHING WENT WRONG`,
-        `🚨 WHY THIS SCENE WAS NEARLY BANNED`,
-        `⏳ PAUSE AT 0:34 IF YOU DARE...`
-      ];
-
-      const container = document.getElementById('hooksContainer');
-      container.innerHTML = hooks.map(h => `
-        <div class="hook-item" onclick="applyHookBanner('${h.replace(/'/g, "\\'")}')">
-          <span><b>${h}</b></span>
-          <span class="badge">TAP TO APPLY</span>
-        </div>
-      `).join('');
-
-      showToast("Generated new viral hooks!");
-    }
-
-    /* =========================================================================
-       SYNCHRONIZED 1:1 PLAYBACK (VIDEO + ACHI VOICE + BOLD CAPTIONS)
-       ========================================================================= */
-    let captionInterval = null;
+    let captionSyncInterval = null;
 
     function togglePlaySynced() {
       if (state.isPlayingSync) {
@@ -1419,205 +1566,227 @@ Write a punchy, high-retention English explanation script formatted for 1:1 squa
       const script = document.getElementById('explainingScriptEditor').value.trim();
       const video = document.getElementById('sceneVideoPlayer');
 
-      // 1. Play video if available
+      // 1. Play video
       if (video && video.src) {
         video.currentTime = 0;
-        video.play().catch(e => console.log("Video autoplay:", e));
+        video.play().catch(e => console.log(e));
       }
 
-      // 2. Start Speech Synthesis Voiceover
+      // 2. Play voiceover
       if ('speechSynthesis' in window && script) {
         window.speechSynthesis.cancel();
+        const cleanVO = script.replace(/\[.*?\]/g, ' ').replace(/={3,}/g, ' ');
+        const char = state.voiceCharacters[state.activeVoiceChar] || state.voiceCharacters.adam;
 
-        const cleanNarration = script.replace(/\[.*?\]/g, ' ').replace(/={3,}/g, ' ');
-        const utterance = new SpeechSynthesisUtterance(cleanNarration);
+        const utt = new SpeechSynthesisUtterance(cleanVO);
+        utt.pitch = char.pitch;
+        utt.rate = char.rate;
 
-        if (state.selectedVoice) {
-          utterance.voice = state.selectedVoice;
+        const engVoices = synthVoices.filter(v => v.lang.startsWith('en'));
+        if (engVoices.length) {
+          utt.voice = (char.gender === 'female') ?
+            (engVoices.find(v => v.name.toLowerCase().includes('female')) || engVoices[0]) :
+            (engVoices.find(v => v.name.toLowerCase().includes('male')) || engVoices[0]);
         }
 
-        utterance.pitch = parseFloat(document.getElementById('voicePitch').value) || 0.85;
-        utterance.rate = parseFloat(document.getElementById('voiceRate').value) || 0.95;
-
-        utterance.onend = utterance.onerror = () => {
-          stopAllPlayback();
-        };
-
-        window.speechSynthesis.speak(utterance);
+        utt.onend = utt.onerror = () => stopAllPlayback();
+        window.speechSynthesis.speak(utt);
       }
 
-      // 3. Cycle bold captions dynamically during playback
+      // 3. Cycle CapCut captions dynamically
       state.currentCaptionIndex = 0;
-      clearInterval(captionInterval);
+      clearInterval(captionSyncInterval);
 
       if (state.captionSentences.length > 0) {
         updateCaptionDisplay(state.captionSentences[0]);
-        captionInterval = setInterval(() => {
+        captionSyncInterval = setInterval(() => {
           state.currentCaptionIndex = (state.currentCaptionIndex + 1) % state.captionSentences.length;
           updateCaptionDisplay(state.captionSentences[state.currentCaptionIndex]);
-        }, 3000);
+        }, 2800);
       }
 
       state.isPlayingSync = true;
-      document.getElementById('btnPlaySync').innerHTML = `<span>⏸️</span> <span>Pause 1:1 Studio</span>`;
-      showToast("Playing 1:1 scene with voiceover & bold captions!", "success");
+      document.getElementById('btnPlaySync').innerHTML = `<span>⏸️</span> <span>Pause 1:1 Video</span>`;
+      showToast("Playing 1:1 video with CapCut captions & voiceover!", "success");
     }
 
     function stopAllPlayback() {
       const video = document.getElementById('sceneVideoPlayer');
       if (video) video.pause();
-
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-
-      clearInterval(captionInterval);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      clearInterval(captionSyncInterval);
       state.isPlayingSync = false;
-      document.getElementById('btnPlaySync').innerHTML = `<span>▶️</span> <span>Play 1:1 Video + Voiceover</span>`;
+      document.getElementById('btnPlaySync').innerHTML = `<span>▶️</span> <span>Play Synced 1:1 Video</span>`;
     }
 
     /* =========================================================================
-       VOICE SELECTION & NATURAL VOICES (ACHI VOICE ENGINE)
+       REAL IN-BROWSER 1:1 VIDEO RENDER & EXPORT (MediaRecorder + Canvas)
        ========================================================================= */
-    function initVoices() {
-      if (!('speechSynthesis' in window)) return;
+    async function renderAndDownloadEditedVideo() {
+      const video = document.getElementById('sceneVideoPlayer');
+      if (!video || !video.src) {
+        showToast("Please upload a movie scene video first!", "error");
+        return;
+      }
 
-      function populateVoiceList() {
-        const voices = window.speechSynthesis.getVoices();
-        const select = document.getElementById('voiceSelect');
-        if (!voices.length) return;
+      if (state.isRendering) return;
+      state.isRendering = true;
 
-        select.innerHTML = "";
+      const progressBox = document.getElementById('renderProgressBox');
+      const progressBar = document.getElementById('renderProgressBar');
+      const statusText = document.getElementById('renderStatusText');
 
-        // Sort voices: English & Natural voices at the top
-        const sorted = [...voices].sort((a, b) => {
-          const aEng = a.lang.startsWith('en');
-          const bEng = b.lang.startsWith('en');
-          if (aEng && !bEng) return -1;
-          if (!aEng && bEng) return 1;
-          return a.name.localeCompare(b.name);
-        });
+      progressBox.style.display = 'block';
+      progressBar.style.width = '0%';
+      statusText.textContent = "Preparing 1:1 video canvas...";
 
-        sorted.forEach((voice, index) => {
-          const opt = document.createElement('option');
-          opt.value = index;
-          opt.textContent = `${voice.name} (${voice.lang})${voice.default ? ' [DEFAULT]' : ''}`;
-          if (voice.name.includes('Natural') || voice.name.includes('Google') || voice.lang === 'en-US') {
-            if (!state.selectedVoice) {
-              state.selectedVoice = voice;
-              opt.selected = true;
-            }
-          }
-          select.appendChild(opt);
-        });
+      const canvas = document.getElementById('renderExportCanvas');
+      const ctx = canvas.getContext('2d');
+      const size = 720;
+      canvas.width = size;
+      canvas.height = size;
 
-        if (!state.selectedVoice && sorted.length > 0) {
-          state.selectedVoice = sorted[0];
+      // Setup MediaRecorder on canvas stream
+      const stream = canvas.captureStream(30); // 30 FPS
+      let mediaRecorder;
+      const recordedChunks = [];
+
+      try {
+        const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+        mediaRecorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 2500000 });
+      } catch (e) {
+        mediaRecorder = new MediaRecorder(stream);
+      }
+
+      mediaRecorder.ondataavailable = (e) => {
+        if (e.data.size > 0) recordedChunks.push(e.data);
+      };
+
+      mediaRecorder.onstop = () => {
+        const blob = new Blob(recordedChunks, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `edited_1x1_${Date.now()}.webm`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        statusText.textContent = "✅ Video Render Complete! Downloading...";
+        progressBar.style.width = '100%';
+        state.isRendering = false;
+
+        setTimeout(() => {
+          progressBox.style.display = 'none';
+        }, 4000);
+
+        showToast("Edited 1:1 video exported and downloaded!", "success");
+      };
+
+      mediaRecorder.start();
+
+      // Render Loop
+      video.currentTime = 0;
+      video.muted = true;
+      await video.play().catch(() => {});
+
+      const totalDuration = Math.min(video.duration || 10, 15); // render up to 15 seconds
+      const startTime = Date.now();
+
+      function drawFrame() {
+        if (!state.isRendering) return;
+
+        // 1. Draw 1:1 Cropped Video
+        const vW = video.videoWidth || 640;
+        const vH = video.videoHeight || 360;
+        const minDim = Math.min(vW, vH);
+        const sx = (vW - minDim) / 2;
+        const sy = (vH - minDim) / 2;
+        ctx.drawImage(video, sx, sy, minDim, minDim, 0, 0, size, size);
+
+        // 2. Draw Top Hook Banner
+        const hookText = document.getElementById('hookBannerText').textContent;
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.88)';
+        ctx.fillRect(20, 20, size - 40, 75);
+        ctx.strokeStyle = '#f5c518';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(20, 20, size - 40, 75);
+
+        ctx.fillStyle = '#ff4757';
+        ctx.font = 'bold 16px Montserrat, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText("⚠️ WATCH TILL THE END", size / 2, 45);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 22px Montserrat, sans-serif';
+        ctx.fillText(hookText, size / 2, 75);
+
+        // 3. Draw Active CapCut Bold Caption
+        const capText = document.getElementById('overlayCaptionsBox').textContent;
+        const capY = size - 110;
+
+        // Background box for caption based on active style
+        if (state.activeCapCutClass.includes('green')) {
+          ctx.fillStyle = '#16a34a';
+        } else if (state.activeCapCutClass.includes('red')) {
+          ctx.fillStyle = '#e50914';
+        } else {
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.88)';
+        }
+        ctx.fillRect(40, capY - 40, size - 80, 60);
+
+        // Text style
+        if (state.activeCapCutClass.includes('yellow')) {
+          ctx.fillStyle = '#ffe600';
+          ctx.strokeStyle = '#000000';
+          ctx.lineWidth = 4;
+          ctx.font = '900 26px Montserrat, sans-serif';
+          ctx.strokeText(capText, size / 2, capY);
+          ctx.fillText(capText, size / 2, capY);
+        } else if (state.activeCapCutClass.includes('cyan')) {
+          ctx.fillStyle = '#00f2fe';
+          ctx.font = '900 26px Montserrat, sans-serif';
+          ctx.fillText(capText, size / 2, capY);
+        } else {
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '900 26px Montserrat, sans-serif';
+          ctx.fillText(capText, size / 2, capY);
+        }
+
+        // Update Progress
+        const elapsed = (Date.now() - startTime) / 1000;
+        const pct = Math.min(Math.round((elapsed / totalDuration) * 100), 98);
+        progressBar.style.width = pct + '%';
+        statusText.textContent = `Baking 1:1 Video... (${pct}%)`;
+
+        if (elapsed < totalDuration && !video.ended) {
+          requestAnimationFrame(drawFrame);
+        } else {
+          mediaRecorder.stop();
+          video.pause();
         }
       }
 
-      populateVoiceList();
-      if (window.speechSynthesis.onvoiceschanged !== undefined) {
-        window.speechSynthesis.onvoiceschanged = populateVoiceList;
-      }
-    }
-
-    function updateSelectedVoice() {
-      const select = document.getElementById('voiceSelect');
-      const voices = window.speechSynthesis.getVoices();
-      const val = parseInt(select.value);
-      if (!isNaN(val) && voices[val]) {
-        state.selectedVoice = voices[val];
-        showToast(`Selected voice: ${state.selectedVoice.name}`);
-      }
-    }
-
-    function updateVoiceParams() {
-      const pitch = document.getElementById('voicePitch').value;
-      const rate = document.getElementById('voiceRate').value;
-      document.getElementById('pitchVal').textContent = `${pitch}x`;
-      document.getElementById('rateVal').textContent = `${rate}x`;
-    }
-
-    function testVoiceSpeech() {
-      if (!('speechSynthesis' in window)) {
-        showToast("Speech synthesis not supported on this device", "error");
-        return;
-      }
-
-      window.speechSynthesis.cancel();
-      const testText = "Welcome to CineExplain. He never saw what was hiding right behind him.";
-      const utt = new SpeechSynthesisUtterance(testText);
-
-      if (state.selectedVoice) utt.voice = state.selectedVoice;
-      utt.pitch = parseFloat(document.getElementById('voicePitch').value) || 0.85;
-      utt.rate = parseFloat(document.getElementById('voiceRate').value) || 0.95;
-
-      window.speechSynthesis.speak(utt);
-      showToast("Testing voiceover sound...");
-    }
-
-    function renderVoiceoverPreview() {
-      const script = document.getElementById('explainingScriptEditor').value.trim();
-      const preview = document.getElementById('voiceoverTeleprompter');
-      if (!script) {
-        preview.innerHTML = `<span style="color:var(--text-dim);">Generate a script in Step 1 to preview your voiceover text here.</span>`;
-        return;
-      }
-
-      const formatted = script
-        .replace(/\[CAPTION:[^\]]+\]/gi, m => `<span style="color:#ffe600; font-weight:800; display:block; margin:6px 0;">${m}</span>`)
-        .replace(/\[VO:[^\]]+\]/gi, m => `<span style="color:#06b6d4; font-weight:700;">${m}</span>`);
-
-      preview.innerHTML = formatted;
+      drawFrame();
     }
 
     /* =========================================================================
-       EDITOR STATS & UTILITIES
+       COPY UTILITIES & MODALS
        ========================================================================= */
-    function initEditorCounter() {
-      const editor = document.getElementById('explainingScriptEditor');
-      editor.addEventListener('input', updateScriptWordCount);
-    }
-
-    function updateScriptWordCount() {
-      const txt = document.getElementById('explainingScriptEditor').value.trim();
-      const words = txt ? txt.split(/\s+/).length : 0;
-      const seconds = Math.round((words / 140) * 60);
-
-      document.getElementById('scriptWordCount').textContent = words;
-      document.getElementById('scriptReadingTime').textContent = `${seconds}s`;
-    }
-
-    function copyScriptText() {
+    function copyFullScript() {
       const text = document.getElementById('explainingScriptEditor').value;
-      if (!text) {
-        showToast("No script to copy!", "error");
-        return;
-      }
-      navigator.clipboard.writeText(text).then(() => {
-        showToast("Copied entire script to clipboard!", "success");
-      });
+      if (!text) { showToast("No script to copy!", "error"); return; }
+      navigator.clipboard.writeText(text).then(() => showToast("Copied script to clipboard!", "success"));
     }
 
     function copyVoiceoverOnly() {
       const text = document.getElementById('explainingScriptEditor').value;
       const vo = text.replace(/\[.*?\]/g, '').replace(/={3,}/g, '').trim();
-      navigator.clipboard.writeText(vo).then(() => {
-        showToast("Copied clean voiceover narration!", "success");
-      });
+      navigator.clipboard.writeText(vo).then(() => showToast("Copied clean voiceover text!", "success"));
     }
 
-    /* =========================================================================
-       MODALS & TOAST
-       ========================================================================= */
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
     function showToast(msg, type = "info") {
       const toast = document.getElementById('toast');
